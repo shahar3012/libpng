@@ -1,0 +1,4 @@
+C89 18 gcc parent 3 warnings, proposed 2, none added, pngwritecheck -Werror passed
+C89 18 clang-19 parent 0 warnings, proposed 0, none added, pngwritecheck -Werror passed
+C89 16 gcc parent 3 warnings, proposed 2, none added, pngwritecheck -Werror passed
+C89 16 clang-19 parent 0 warnings, proposed 0, none added, pngwritecheck -Werror passed

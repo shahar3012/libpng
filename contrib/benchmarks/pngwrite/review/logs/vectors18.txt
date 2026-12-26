@@ -1,0 +1,15 @@
+Series 18, native
+Verified 680512 private filter calls at protected boundaries
+pngwritecheck: all filtered bytes match
+Series 18, scalar
+Verified 680512 private filter calls at protected boundaries
+pngwritecheck: all filtered bytes match
+Series 18, sse2
+Verified 680512 private filter calls at protected boundaries
+pngwritecheck: all filtered bytes match
+Series 18, avx2
+Verified 680512 private filter calls at protected boundaries
+pngwritecheck: all filtered bytes match
+Series 18, avx512
+Verified 680512 private filter calls at protected boundaries
+pngwritecheck: all filtered bytes match

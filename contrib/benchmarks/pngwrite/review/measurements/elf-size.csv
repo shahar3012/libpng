@@ -1,0 +1,7 @@
+series,build,text,data,bss,bytes_on_disk
+18,parent,272466,2256,8,311384
+18,candidate,294862,2328,8,332552
+18,hardware-off,278334,2256,8,315528
+16,parent,263525,2256,8,297840
+16,candidate,285913,2328,8,327200
+16,hardware-off,267672,2224,8,297416

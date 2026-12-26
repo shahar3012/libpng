@@ -1,0 +1,42 @@
+Input digests checked 481
+Resolving clients against work/lab/v16/parent-libs
+libpng16.so.16 => work/lab/v16/parent-libs/libpng16.so.16
+libz.so.1 => work/lab/v16/parent-libs/libz.so.1
+Resolving clients against work/lab/v16/experiment-libs
+libpng16.so.16 => work/lab/v16/experiment-libs/libpng16.so.16
+libz.so.1 => work/lab/v16/experiment-libs/libz.so.1
+Verified 481 PNGs, 175573787 pixels, 588957016 inflated bytes, 31009955 file bytes
+Verified 481 PNGs, 175573787 pixels, 588957016 inflated bytes, 31009955 file bytes
+default files 481 bytes 31009955 trace 33ba631cd33292416caa5ae0137c356da4167012a803d55c4ade35f7e370d688 identical
+whole files 481 bytes 31009955 trace 33ba631cd33292416caa5ae0137c356da4167012a803d55c4ade35f7e370d688 identical
+simple files 300 bytes 25801206 trace 88a4284a968e4f71f22340b8c8fc285655cc254343f398a6b90e3f627d052ddf identical
+fast files 300 bytes 30580913 trace d3d16577e2978c109ada0efa5bdc9af8688d5ded44f05db3d60e3ea3c762d393 identical
+flush files 300 bytes 25927552 trace 8e2012e469ef4bb289417bfdd4ad5dfd6b4233f3a761a8b5c589f4e5f23d11e1 identical
+level1 files 60 bytes 7237867 trace 3abefe3416f351a730cbc5ce554dd3dfcc793f389376e4e615d3d38317a50d64 identical
+level3 files 60 bytes 6721491 trace 1bb825f250919c50d56e9451e78b071f17b135478a0c1f235465f2e76a974f53 identical
+level6 files 60 bytes 6011216 trace 324933a7e9436e8734bf2c06aa6a2640cb79702611b154e5b4650af4ab057976 identical
+explicit-default files 60 bytes 6011216 trace 324933a7e9436e8734bf2c06aa6a2640cb79702611b154e5b4650af4ab057976 identical
+grow files 60 bytes 6011216 trace 324933a7e9436e8734bf2c06aa6a2640cb79702611b154e5b4650af4ab057976 identical
+count files 60 bytes 6011216 trace 324933a7e9436e8734bf2c06aa6a2640cb79702611b154e5b4650af4ab057976 identical
+bgr files 60 bytes 6015530 trace f555dba69433d85fb7cf444117a5ed7746482a3cb8645a4c176cb048ca764111 identical
+bgr-sub-fast files 60 bytes 7825860 trace 788898fc2f589b3cd93f3cd476540c611e2def1eb7c7ef151c624ee3570a01b3 identical
+filter0 files 60 bytes 6011216 trace 324933a7e9436e8734bf2c06aa6a2640cb79702611b154e5b4650af4ab057976 identical
+filter1 files 60 bytes 7814787 trace c99fee1397682fed0f007e01abb6e86190b2ed7946d2866cfa9ae66b05c3fb8f identical
+filter2 files 60 bytes 7814787 trace c99fee1397682fed0f007e01abb6e86190b2ed7946d2866cfa9ae66b05c3fb8f identical
+filter3 files 60 bytes 7814787 trace c99fee1397682fed0f007e01abb6e86190b2ed7946d2866cfa9ae66b05c3fb8f identical
+filter4 files 60 bytes 7814787 trace c99fee1397682fed0f007e01abb6e86190b2ed7946d2866cfa9ae66b05c3fb8f identical
+filter8 files 60 bytes 7207782 trace d2954ac6144db46775f7b64660fc458a8b4a74de9df674724515d9dd8946fdbf identical
+filter16 files 60 bytes 6350829 trace e9cd5e669bbd52ec8119c1004ffd9fad1e14cc2badb0e6634b6365d3f2ed5315 identical
+filter32 files 60 bytes 6298925 trace 331243712d24940d58959d46463aa9df546696b9bddef7b9b12ea046a809a59c identical
+filter56 files 60 bytes 6126584 trace 0c096e9a8abd902aea2c447eceef0f2363804ec0b55184943df9592a7b8b40b6 identical
+filter64 files 60 bytes 6847289 trace eee2277dd8896c36a62bbd42e4b9f71b3d0b1e6d485390d2a9778a6d1ad9e7da identical
+filter128 files 60 bytes 6108560 trace 145e9835d38b785361b797a564278627137de28d290e90b55a74bbd3093cdbdb identical
+filter248 files 60 bytes 6011216 trace 324933a7e9436e8734bf2c06aa6a2640cb79702611b154e5b4650af4ab057976 identical
+libpng=1.6.60.git cases=4097 runs=4286 alloc-failures=27 write-failures=160 simple=120 warnings=16 errors=187 flushes=5875 transforms=12758 output=24551991 flush-probe-errors=2 animations=0 unreleased-frame-blocks=0 unreleased-frame-bytes=0
+libpng=1.6.60.git cases=4097 runs=4286 alloc-failures=27 write-failures=160 simple=120 warnings=16 errors=187 flushes=5875 transforms=12758 output=24551991 flush-probe-errors=2 animations=0 unreleased-frame-blocks=0 unreleased-frame-bytes=0
+Sequence trace 45fddcd581e4f18e7762d169adc9c45e44856388d4ef59712656c450697d4c6b identical
+level default files 60 bytes 6011216 PNG SHA-256 cc840c9e127e510999fdfa413d2a276d2499ffedb80bda74956dc92413bf0b2a trace SHA-256 324933a7e9436e8734bf2c06aa6a2640cb79702611b154e5b4650af4ab057976 identical
+level -1 files 60 bytes 6011216 PNG SHA-256 cc840c9e127e510999fdfa413d2a276d2499ffedb80bda74956dc92413bf0b2a trace SHA-256 324933a7e9436e8734bf2c06aa6a2640cb79702611b154e5b4650af4ab057976 identical
+level 1 files 60 bytes 7237867 PNG SHA-256 1cc10ac9f80b03d247516a97696d786d54395f65bd9b7346b61e8e952a7ecd0a trace SHA-256 3abefe3416f351a730cbc5ce554dd3dfcc793f389376e4e615d3d38317a50d64 identical
+level 3 files 60 bytes 6721491 PNG SHA-256 558fbf2000d18f46d788f6381da529fcdc6d5727d68c2442bb14b61b3b49f22d trace SHA-256 1bb825f250919c50d56e9451e78b071f17b135478a0c1f235465f2e76a974f53 identical
+level 6 files 60 bytes 6011216 PNG SHA-256 cc840c9e127e510999fdfa413d2a276d2499ffedb80bda74956dc92413bf0b2a trace SHA-256 324933a7e9436e8734bf2c06aa6a2640cb79702611b154e5b4650af4ab057976 identical

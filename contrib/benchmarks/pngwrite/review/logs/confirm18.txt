@@ -1,0 +1,13 @@
+Input digests checked 60
+Resolving clients against baseline/base18
+libpng18.so.18 => baseline/base18/libpng18.so.18
+libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1
+Resolving clients against work/frozen/gcc18
+libpng18.so.18 => work/frozen/gcc18/libpng18.so.18
+libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1
+Verified 60 PNGs, 66643934 pixels, 263365712 inflated bytes, 8074200 file bytes
+Verified 60 PNGs, 66643934 pixels, 263365712 inflated bytes, 8074200 file bytes
+default files 60 bytes 8074200 trace c111d5df5c30ef8f080178afaa50968aafda346e048600da82ee241d75a76762 identical
+libpng=1.8.0.git cases=2049 runs=2260 alloc-failures=27 write-failures=181 simple=120 warnings=16 errors=208 flushes=3052 transforms=6562 output=12078212 flush-probe-errors=2 animations=1 unreleased-frame-blocks=4 unreleased-frame-bytes=7180
+libpng=1.8.0.git cases=2049 runs=2260 alloc-failures=27 write-failures=181 simple=120 warnings=16 errors=208 flushes=3052 transforms=6562 output=12078212 flush-probe-errors=2 animations=1 unreleased-frame-blocks=4 unreleased-frame-bytes=7180
+Sequence trace b03c5e0e41c831959bf0538a4d93ed721b849068457e978c7f145a471712550b identical

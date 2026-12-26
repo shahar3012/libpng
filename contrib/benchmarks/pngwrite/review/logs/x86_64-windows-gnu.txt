@@ -1,0 +1,8 @@
+baseline/foreign-x86_64-windows-gnu/before18/libpng18.dll: PE32+ executable for MS Windows 6.00 (DLL), x86-64, 7 sections
+271 symbols
+baseline/foreign-x86_64-windows-gnu/after18/libpng18.dll: PE32+ executable for MS Windows 6.00 (DLL), x86-64, 7 sections
+271 symbols
+baseline/foreign-x86_64-windows-gnu/before16/libpng16.dll: PE32+ executable for MS Windows 6.00 (DLL), x86-64, 7 sections
+256 symbols
+baseline/foreign-x86_64-windows-gnu/after16/libpng16.dll: PE32+ executable for MS Windows 6.00 (DLL), x86-64, 7 sections
+256 symbols

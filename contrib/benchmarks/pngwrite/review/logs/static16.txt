@@ -1,0 +1,12 @@
+libpng 16 static consumer, gcc -O3 -DNDEBUG -flto=1 -ffunction-sections -fdata-sections
+pngwritecheck: all filtered bytes match
+QEMU Nehalem with wider vector code linked
+pngwritecheck: all filtered bytes match
+QEMU Haswell-v2 with wider vector code linked
+pngwritecheck: all filtered bytes match
+libpng 16 static consumer, clang-19 -Os -DNDEBUG -fno-builtin
+pngwritecheck: all filtered bytes match
+QEMU Nehalem with wider vector code linked
+pngwritecheck: all filtered bytes match
+QEMU Haswell-v2 with wider vector code linked
+pngwritecheck: all filtered bytes match

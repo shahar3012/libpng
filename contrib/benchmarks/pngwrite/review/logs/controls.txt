@@ -1,0 +1,19 @@
+Clang memory comparison
+START clang 18 18:42:09
+Debian clang version 19.1.7 (3+b1)
+libpng 1.8.0.git, zlib 1.3.1
+parent passed 60 files
+libpng 1.8.0.git, zlib 1.3.1
+candidate passed 60 files
+Reference trace a12a6a47d7fb7b8c5f60d2fc0c4f0d465133c6572461319d14ba78fb554bffbd
+START clang 16 18:43:01
+Debian clang version 19.1.7 (3+b1)
+libpng 1.6.60.git, zlib 1.3.1
+parent passed 60 files
+libpng 1.6.60.git, zlib 1.3.1
+candidate passed 60 files
+Reference trace 2b4fc93a39550bd7244eb900c15636ac76fc0966627099c988d06a9b8e90dee3
+
+GCC buffered file comparison
+Series 18, all 60 final files matched
+Series 16, all 60 final files matched

@@ -1,0 +1,16 @@
+OK nohw 18 0 100% tests passed, 0 tests failed out of 1
+OK nohw 16 0 100% tests passed, 0 tests failed out of 1
+OK prefix 18 6 100% tests passed, 0 tests failed out of 1
+OK prefix 16 6 100% tests passed, 0 tests failed out of 1
+OK prebuilt 18 6 100% tests passed, 0 tests failed out of 1
+OK prebuilt 16 6 100% tests passed, 0 tests failed out of 1
+OK write-full 18 6 pngwritecheck: all filtered bytes match
+OK write-full 16 6 pngwritecheck: all filtered bytes match
+OK write 18 0
+OK write 16 0
+OK read-full 18 0
+OK read-full 16 0
+OK nosimd 18 0 100% tests passed, 0 tests failed out of 1
+OK noapng 18 6 pngwritecheck: all filtered bytes match
+OK debug 18 0 100% tests passed, 0 tests failed out of 1
+OK debug 16 0 100% tests passed, 0 tests failed out of 1

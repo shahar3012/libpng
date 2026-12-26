@@ -1,0 +1,6 @@
+baseline/cross-powerpc64/check18: ELF 64-bit MSB executable, 64-bit PowerPC or cisco 7500, OpenPOWER ELF V2 ABI, version 1 (SYSV), statically linked, with debug_info, not stripped
+pngwritecheck: all filtered bytes match
+PASS powerpc64 18
+baseline/cross-powerpc64/check16: ELF 64-bit MSB executable, 64-bit PowerPC or cisco 7500, OpenPOWER ELF V2 ABI, version 1 (SYSV), statically linked, with debug_info, not stripped
+pngwritecheck: all filtered bytes match
+PASS powerpc64 16

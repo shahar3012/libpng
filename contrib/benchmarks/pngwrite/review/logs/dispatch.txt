@@ -1,0 +1,30 @@
+Series 18 native
+file,width,height,depth,color,interlace,raw_bytes,output_bytes,batch,encode_ns,filter_ns,deflate_ns,callback_ns,first_idat_ns,idats,peak_bytes,allocations,scalar_or_bypass,sse2,avx2,avx512,neon,none,sub,up,average,paeth,deflate_calls,reset_calls,end_calls,init_calls,fused,repeated,flushes
+121.png,288,288,8,6,0,331776,12236,1,7739536,88880,4615407,7242,7674638,2,282540,12,8,0,0,280,0,8,141,86,0,53,290,0,1,1,280,0,0
+Series 18 Nehalem
+121.png 288 {'sse2': '280', 'avx2': '0', 'avx512': '0', 'scalar_or_bypass': '8'}
+pngwritecheck: all filtered bytes match
+Series 18 max,-xsave
+121.png 288 {'sse2': '280', 'avx2': '0', 'avx512': '0', 'scalar_or_bypass': '8'}
+pngwritecheck: all filtered bytes match
+Series 18 Haswell-v2
+121.png 288 {'sse2': '0', 'avx2': '280', 'avx512': '0', 'scalar_or_bypass': '8'}
+pngwritecheck: all filtered bytes match
+Series 18 max
+121.png 288 {'sse2': '0', 'avx2': '280', 'avx512': '0', 'scalar_or_bypass': '8'}
+pngwritecheck: all filtered bytes match
+Series 16 native
+file,width,height,depth,color,interlace,raw_bytes,output_bytes,batch,encode_ns,filter_ns,deflate_ns,callback_ns,first_idat_ns,idats,peak_bytes,allocations,scalar_or_bypass,sse2,avx2,avx512,neon,none,sub,up,average,paeth,deflate_calls,reset_calls,end_calls,init_calls,fused,repeated,flushes
+121.png,288,288,8,6,0,331776,12236,1,2647187,67543,2391183,5319,2593987,2,282492,12,8,0,0,280,0,8,141,86,0,53,290,0,1,1,280,0,0
+Series 16 Nehalem
+121.png 288 {'sse2': '280', 'avx2': '0', 'avx512': '0', 'scalar_or_bypass': '8'}
+pngwritecheck: all filtered bytes match
+Series 16 max,-xsave
+121.png 288 {'sse2': '280', 'avx2': '0', 'avx512': '0', 'scalar_or_bypass': '8'}
+pngwritecheck: all filtered bytes match
+Series 16 Haswell-v2
+121.png 288 {'sse2': '0', 'avx2': '280', 'avx512': '0', 'scalar_or_bypass': '8'}
+pngwritecheck: all filtered bytes match
+Series 16 max
+121.png 288 {'sse2': '0', 'avx2': '280', 'avx512': '0', 'scalar_or_bypass': '8'}
+pngwritecheck: all filtered bytes match

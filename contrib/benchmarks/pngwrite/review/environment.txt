@@ -1,0 +1,50 @@
+UTC date of run: 2026-12-26
+Platform: Linux 6.18.64 x86_64
+Architecture:                            x86_64
+Byte Order:                              Little Endian
+CPU(s):                                  5
+Model name:                              AMD EPYC 9V74 80-Core Processor
+Hypervisor vendor:                       KVM
+Virtualization type:                     full
+CPU budget (quota / period):
+400000 100000
+Supported SIMD extensions relevant to the run:
+sse2 xsave avx avx2 avx512f avx512bw avx512_vnni
+Build options for each parent and candidate static library:
+Series 18 base18
+C_DEFINES =
+C_FLAGS = -O3 -DNDEBUG
+CMAKE_BUILD_TYPE:STRING=Release
+ZLIB_LIBRARY_RELEASE:FILEPATH=/usr/lib/x86_64-linux-gnu/libz.so
+Series 18 gcc18
+C_DEFINES =
+C_FLAGS = -O3 -DNDEBUG
+CMAKE_BUILD_TYPE:STRING=Release
+ZLIB_LIBRARY_RELEASE:FILEPATH=/usr/lib/x86_64-linux-gnu/libz.so
+Series 16 base16
+C_DEFINES = -DPNG_INTEL_SSE_OPT=1
+C_FLAGS = -O3 -DNDEBUG
+CMAKE_BUILD_TYPE:STRING=Release
+ZLIB_LIBRARY_RELEASE:FILEPATH=/usr/lib/x86_64-linux-gnu/libz.so
+Series 16 gcc16
+C_DEFINES = -DPNG_INTEL_SSE_OPT=1
+C_FLAGS = -O3 -DNDEBUG
+CMAKE_BUILD_TYPE:STRING=Release
+ZLIB_LIBRARY_RELEASE:FILEPATH=/usr/lib/x86_64-linux-gnu/libz.so
+Tool versions
+cc (Debian 14.2.0-19) 14.2.0
+Debian clang version 19.1.7 (3+b1)
+cmake version 3.31.6
+automake (GNU automake) 1.17
+autoconf (GNU Autoconf) 2.72
+abidiff: 2.6.0
+Zig 0.14.1
+qemu-aarch64 version 10.0.13 (Debian 1:10.0.13+ds-0+deb13u1)
+Python 3.12.14
+numpy 2.5.5
+libgd3:amd64    2.3.3-14~deb13u1
+libopencv-imgcodecs410:amd64    4.10.0+dfsg-5
+libqt6gui6:amd64    6.8.2+dfsg-9+deb13u2
+zlib1g:amd64    1:1.3.dfsg+really1.3.1-1+deb13u1
+zlib1g-dev:amd64    1:1.3.dfsg+really1.3.1-1+deb13u1
+6c13931760210e8b391b63a337dfe4071346c4ad6e3827694edb7b6989bb16dd  /lib/x86_64-linux-gnu/libz.so.1

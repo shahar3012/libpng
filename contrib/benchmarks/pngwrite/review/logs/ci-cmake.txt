@@ -1,0 +1,8 @@
+PASS lint 18
+PASS lint 16
+PASS cmake 18
+100% tests passed, 0 tests failed out of 42
+ci_verify_cmake.sh: ## END OF BUILD ##
+PASS cmake 16
+100% tests passed, 0 tests failed out of 40
+ci_verify_cmake.sh: ## END OF BUILD ##

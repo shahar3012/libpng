@@ -1,0 +1,9 @@
+gd  parent  loaded baseline/base16/libpng16.so.16  libpng warning: iCCP: duplicate
+gd  candidate  loaded work/frozen/gcc16/libpng16.so.16  libpng warning: iCCP: duplicate
+gd verified 300 files 23816032 bytes, aggregate SHA256 94e101cc8b2478f2a42cd5904e4bd250ea11591a58e5fc299f76c650290e4908 filters {1: 11235, 4: 52963, 3: 2136, 2: 91655, 0: 6030} depth/color {(8, 2): 300}
+qt  parent  loaded baseline/base16/libpng16.so.16  qt.gui.imageio: libpng warning: iCCP: duplicate
+qt  candidate  loaded work/frozen/gcc16/libpng16.so.16  qt.gui.imageio: libpng warning: iCCP: duplicate
+qt verified 300 files 26007657 bytes, aggregate SHA256 2d6b13afeca2b351fdf97653871dd764aa12d5dac5df423d17a165f09f8f7db4 filters {1: 11542, 4: 53159, 3: 2178, 2: 92911, 0: 4229} depth/color {(8, 2): 113, (8, 6): 187}
+cv  parent  loaded baseline/base16/libpng16.so.16  libpng warning: iCCP: duplicate
+cv  candidate  loaded work/frozen/gcc16/libpng16.so.16  libpng warning: iCCP: duplicate
+cv verified 300 files 39646581 bytes, aggregate SHA256 cf6f700ca70954c539215d54e03981bfa4de49db7011650539e90a7b3c5b5651 filters {1: 164019} depth/color {(8, 2): 113, (8, 6): 187}

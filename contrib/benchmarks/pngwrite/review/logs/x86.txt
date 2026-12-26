@@ -1,0 +1,6 @@
+baseline/cross-x86/check18: ELF 32-bit LSB executable, Intel i386, version 1 (SYSV), statically linked, with debug_info, not stripped
+pngwritecheck: all filtered bytes match
+PASS x86 18
+baseline/cross-x86/check16: ELF 32-bit LSB executable, Intel i386, version 1 (SYSV), statically linked, with debug_info, not stripped
+pngwritecheck: all filtered bytes match
+PASS x86 16

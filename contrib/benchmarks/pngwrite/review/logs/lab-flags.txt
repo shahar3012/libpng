@@ -1,0 +1,8 @@
+zbase
+C_FLAGS = -O3 -DNDEBUG
+flags
+C_FLAGS = -mavx512f -mavx512bw -mavx512vnni -O3 -DNDEBUG
+previous
+C_FLAGS = -mavx512f -mavx512bw -mavx512vnni -O3 -DNDEBUG
+enhanced
+C_FLAGS = -mavx512f -mavx512bw -mavx512vnni -O3 -DNDEBUG

@@ -1,0 +1,19 @@
+100% tests passed, 0 tests failed out of 18
+100% tests passed, 0 tests failed out of 18
+Comparing stock zlib 1.4 with flags
+20000 Adler-32 cases matched
+1260 streams, 162833 calls, 20408066 output bytes identical
+100% tests passed, 0 tests failed out of 18
+Comparing stock zlib 1.4 with previous
+20000 Adler-32 cases matched
+1260 streams, 162833 calls, 20408066 output bytes identical
+100% tests passed, 0 tests failed out of 18
+Comparing stock zlib 1.4 with enhanced
+20000 Adler-32 cases matched
+1260 streams, 162833 calls, 20408066 output bytes identical
+Comparing previous with stock 1.4
+20000 Adler-32 cases matched
+8400 streams, 875971 calls, 107582191 output bytes identical
+Comparing enhanced with stock 1.4
+20000 Adler-32 cases matched
+8400 streams, 875971 calls, 107582191 output bytes identical

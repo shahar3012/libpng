@@ -1,0 +1,121 @@
+series,file,category,split,cluster,parent_ns,candidate_ns,scalar_ns,speedup,bytes
+18,298.png,charts,test,mpl-test_quiver-quiver,14419805,7133843,,2.021324,4614
+18,083.png,screens,test,terminal-img,3118610,2000201,,1.559148,12464
+18,098.png,screens,test,terminal-#6900 - Actions Page,51868337,38551616,,1.345426,160404
+18,292.png,charts,test,mpl-test_colorbar-colorbar,8672736,3955193,,2.192747,11109
+18,287.png,charts,test,mpl-test_colorbar-test,1676191,763272,,2.19606,2098
+18,089.png,screens,test,terminal-img,6383290,4363749,,1.4628,45810
+18,294.png,charts,test,mpl-test_legend-shadow,7754309,3971427,,1.952525,16422
+18,081.png,screens,test,terminal-img,24447558,22014332,,1.110529,79623
+18,261.png,ui,test,topic-nix,3161434,1724414,,1.833338,8641
+18,284.png,charts,test,mpl-test_polar-polar,10244198,5394236,,1.899101,37735
+18,279.png,ui,test,icon-emoji_u1f376,79531,74746,,1.064017,1030
+18,291.png,charts,test,mpl-test_colorbar-colorbar,7943875,3740749,,2.123605,7430
+18,283.png,charts,test,mpl-test_streamplot-streamplot,10672326,5975773,,1.785932,35146
+18,266.png,ui,test,topic-rag,3080152,1791815,,1.719012,17962
+18,290.png,charts,test,mpl-test_lines-line,14782193,8064678,,1.832955,18658
+18,295.png,charts,test,mpl-test_legend-legend,7274644,3897826,,1.866334,10116
+18,265.png,ui,test,topic-neovim,6877336,5735781,,1.199023,26879
+18,288.png,charts,test,mpl-test_streamplot-streamplot,16515770,11094554,,1.488638,108357
+18,272.png,ui,test,topic-basic8,3518789,1872047,,1.879648,9395
+18,277.png,ui,test,icon-emoji_u1f4bb,110069,88621,,1.242019,1134
+18,286.png,charts,test,mpl-test_polar-polar,10235086,6403800,,1.598283,63141
+18,090.png,screens,test,terminal-#3327 - Application Theming,214921311,205119645,,1.047785,850042
+18,088.png,screens,test,terminal-#1564 - Settings UI,67006757,47773250,,1.4026,259009
+18,267.png,ui,test,topic-tree-sitter,9899550,8178561,,1.210427,74086
+18,096.png,screens,test,terminal-#4191 - Formatted Copy,9184689,6606567,,1.390236,59952
+18,285.png,charts,test,mpl-test_colorbar-colorbar,14956736,7288816,,2.052012,16519
+18,273.png,ui,test,topic-haxe,14045942,11987182,,1.171747,50448
+18,092.png,screens,test,terminal-img,64609160,57505766,,1.123525,266046
+18,093.png,screens,test,terminal-#1564 - Settings UI,66030312,47754612,,1.3827,246437
+18,274.png,ui,test,topic-debian,3685025,2564052,,1.437188,12762
+18,091.png,screens,test,terminal-#3327 - Application Theming,843794784,753851867,,1.119311,2052864
+18,293.png,charts,test,mpl-test_quiver-barbs,15525725,8414165,,1.845189,21119
+18,280.png,charts,test,mpl-test_legend-legend,8376618,3921381,,2.13614,14384
+18,268.png,ui,test,topic-homebrew,6453455,4956985,,1.301891,33437
+18,275.png,ui,test,topic-stimulus,2921682,1699226,,1.719419,4661
+18,263.png,ui,test,topic-bonsai-rx,3990457,2478993,,1.609709,15407
+18,095.png,screens,test,terminal-images,16185371,10196927,,1.587279,98971
+18,087.png,screens,test,terminal-#5000 - Process Model 2.0,52279207,25940832,,2.015325,59217
+18,278.png,ui,test,icon-emoji_u1f58d,85367,64682,,1.319795,906
+18,082.png,screens,test,terminal-img,19936855,10309588,,1.933817,43625
+18,270.png,ui,test,topic-casejs,2602650,1291040,,2.015933,3283
+18,260.png,ui,test,topic-django,3486364,1846779,,1.887808,11947
+18,282.png,charts,test,mpl-test_quiver-barbs,15358453,8347675,,1.839848,19035
+18,297.png,charts,test,mpl-test_legend-rgba,7586005,3933389,,1.928618,14411
+18,299.png,charts,test,mpl-test_lines-marker,19003377,13828722,,1.374196,65286
+18,097.png,screens,test,terminal-images,15691024,9895722,,1.585637,99095
+18,264.png,ui,test,topic-nhost,19461619,19426535,,1.001806,52328
+18,289.png,charts,test,mpl-test_colorbar-cbar,2307605,1217148,,1.895912,2388
+18,262.png,ui,test,topic-pixel-art,2827620,1518453,,1.862172,4484
+18,276.png,ui,test,icon-emoji_u1f3a5,104871,77974,,1.344948,1026
+18,271.png,ui,test,topic-alloy-analyzer,13080733,12836112,,1.019057,64107
+18,086.png,screens,test,terminal-img,29518913,22339424,,1.321382,88281
+18,085.png,screens,test,terminal-#6900 - Actions Page,49053355,39332772,,1.247137,160203
+18,296.png,charts,test,mpl-test_streamplot-streamplot,10631515,5933339,,1.791827,35550
+18,281.png,charts,test,mpl-test_colorbar-colorbar,15754270,7165109,,2.198748,9242
+18,099.png,screens,test,terminal-img,11365072,6308026,,1.801684,40985
+18,094.png,screens,test,terminal-#1564 - Settings UI,85982957,58613597,,1.466946,304207
+18,084.png,screens,test,terminal-#5000 - Process Model 2.0,51030715,24838126,,2.054532,93835
+18,080.png,screens,test,terminal-#642 - Buffer Exporting and Logging,32167083,18781923,,1.712662,45226
+18,269.png,ui,test,topic-gitpod,15050688,14091368,,1.068079,38237
+16,298.png,charts,test,mpl-test_quiver-quiver,15920383,6885187,,2.312266,4614
+16,083.png,screens,test,terminal-img,3807840,2093952,,1.818494,12464
+16,098.png,screens,test,terminal-#6900 - Actions Page,53514607,42694827,,1.253421,160404
+16,292.png,charts,test,mpl-test_colorbar-colorbar,8992928,4611473,,1.95012,11109
+16,287.png,charts,test,mpl-test_colorbar-test,1467086,625354,,2.346009,2098
+16,089.png,screens,test,terminal-img,6377039,4847509,,1.315529,45810
+16,294.png,charts,test,mpl-test_legend-shadow,8343898,4586266,,1.819323,16422
+16,081.png,screens,test,terminal-img,25652706,19107140,,1.342572,79623
+16,261.png,ui,test,topic-nix,3525424,2081753,,1.693488,8641
+16,284.png,charts,test,mpl-test_polar-polar,10720588,5408537,,1.98216,37735
+16,279.png,ui,test,icon-emoji_u1f376,81860,60592,,1.351003,1030
+16,291.png,charts,test,mpl-test_colorbar-colorbar,8004678,3685416,,2.171988,7430
+16,283.png,charts,test,mpl-test_streamplot-streamplot,11806090,5837315,,2.022521,35146
+16,266.png,ui,test,topic-rag,2908412,1980981,,1.468168,17962
+16,290.png,charts,test,mpl-test_lines-line,14758786,8209555,,1.797757,18658
+16,295.png,charts,test,mpl-test_legend-legend,7686367,3652966,,2.104144,10116
+16,265.png,ui,test,topic-neovim,7876795,8317759,,0.946985,26879
+16,288.png,charts,test,mpl-test_streamplot-streamplot,17322817,11542920,,1.500731,108357
+16,272.png,ui,test,topic-basic8,3742495,1991197,,1.87952,9395
+16,277.png,ui,test,icon-emoji_u1f4bb,99189,95450,,1.039172,1134
+16,286.png,charts,test,mpl-test_polar-polar,9850453,6216077,,1.584674,63141
+16,090.png,screens,test,terminal-#3327 - Application Theming,249891630,219913452,,1.136318,850042
+16,088.png,screens,test,terminal-#1564 - Settings UI,67861575,58766377,,1.154769,259009
+16,267.png,ui,test,topic-tree-sitter,9998187,8225773,,1.215471,74086
+16,096.png,screens,test,terminal-#4191 - Formatted Copy,9516911,6300704,,1.510452,59952
+16,285.png,charts,test,mpl-test_colorbar-colorbar,15620106,7732057,,2.020175,16519
+16,273.png,ui,test,topic-haxe,13176026,12061255,,1.092426,50448
+16,092.png,screens,test,terminal-img,64343190,52447755,,1.226805,266046
+16,093.png,screens,test,terminal-#1564 - Settings UI,76443485,53547487,,1.427583,246437
+16,274.png,ui,test,topic-debian,4100202,2613106,,1.569091,12762
+16,091.png,screens,test,terminal-#3327 - Application Theming,885585436,772640301,,1.146181,2052864
+16,293.png,charts,test,mpl-test_quiver-barbs,16129987,8567046,,1.882794,21119
+16,280.png,charts,test,mpl-test_legend-legend,7571954,4103507,,1.84524,14384
+16,268.png,ui,test,topic-homebrew,6136526,5067692,,1.210911,33437
+16,275.png,ui,test,topic-stimulus,2995584,1777314,,1.685456,4661
+16,263.png,ui,test,topic-bonsai-rx,4312301,2557081,,1.686415,15407
+16,095.png,screens,test,terminal-images,18552214,10280492,,1.804604,98971
+16,087.png,screens,test,terminal-#5000 - Process Model 2.0,61340786,28264252,,2.17026,59217
+16,278.png,ui,test,icon-emoji_u1f58d,94733,65343,,1.44978,906
+16,082.png,screens,test,terminal-img,22294617,11804109,,1.888717,43625
+16,270.png,ui,test,topic-casejs,3009103,1321064,,2.277787,3283
+16,260.png,ui,test,topic-django,3523430,1927441,,1.828035,11947
+16,282.png,charts,test,mpl-test_quiver-barbs,17260324,9406885,,1.834861,19035
+16,297.png,charts,test,mpl-test_legend-rgba,8976984,4243148,,2.115642,14411
+16,299.png,charts,test,mpl-test_lines-marker,21878507,12004299,,1.822556,65286
+16,097.png,screens,test,terminal-images,17278381,11558191,,1.494904,99095
+16,264.png,ui,test,topic-nhost,22716262,19280313,,1.17821,52328
+16,289.png,charts,test,mpl-test_colorbar-cbar,2448857,1078929,,2.269711,2388
+16,262.png,ui,test,topic-pixel-art,2888321,1456650,,1.982852,4484
+16,276.png,ui,test,icon-emoji_u1f3a5,108084,92532,,1.168072,1026
+16,271.png,ui,test,topic-alloy-analyzer,16911457,14415328,,1.173158,64107
+16,086.png,screens,test,terminal-img,36220758,24477707,,1.479745,88281
+16,085.png,screens,test,terminal-#6900 - Actions Page,57036542,41377058,,1.378458,160203
+16,296.png,charts,test,mpl-test_streamplot-streamplot,11577402,6282938,,1.842673,35550
+16,281.png,charts,test,mpl-test_colorbar-colorbar,16008203,7341076,,2.180634,9242
+16,099.png,screens,test,terminal-img,12926782,7040712,,1.836005,40985
+16,094.png,screens,test,terminal-#1564 - Settings UI,92403247,73168249,,1.262887,304207
+16,084.png,screens,test,terminal-#5000 - Process Model 2.0,49352033,25810299,,1.912106,93835
+16,080.png,screens,test,terminal-#642 - Buffer Exporting and Logging,33667329,18365303,,1.833203,45226
+16,269.png,ui,test,topic-gitpod,16398059,13263417,,1.236337,38237

@@ -1,5 +1,7 @@
 # Optional compression experiment
 
+For the follow-up comparison with zlib 1.3.1 and 1.4, see the [current experiment](../review/COMPRESSION.md) and [commands](../review/REPRODUCE.md#optional-compressor-study). The earlier results below use the original variants from `prepare.sh`.
+
 This is a research build for Linux x86-64 hosts with AVX-512F, AVX-512BW and AVX-512 VNNI. It is independent of both libpng build systems. The ordinary libpng optimizations work with the caller's existing zlib. No experimental compression engine is selected by libpng.
 
 The build tool exports zlib 1.4 revision `99623ef7097352da7993ba614161fd6a311e046e` into temporary source directories. It marks the modified copies and keeps zlib's license. The test libraries use machine-specific compiler flags throughout. Keep these builds in the lab directory. They lack runtime CPU dispatch and are unsuitable for general deployment.
@@ -65,4 +67,4 @@ done
 | runs in the filtered folder | Optimized | First three experimental changes |
 | candidate in the filtered and matched folders | Optimized | All four experimental changes |
 
-`equivalence.c` loads the two zlib libraries by path and compares each call's status, remaining and total input and output, checksum, data type and bytes. The deterministic matrix varies compression levels, window and memory settings, wrappers, dictionaries, flush modes, fragmentation and byte patterns. The extended variant adds 5,040 cases covering match thresholds, search budgets and midstream parameter changes. The subsequent writer check compares complete PNGs, callback traces and deterministic API sequences against the unmodified pair. The ordinary performance results in the main report use unmodified compressors.
+`equivalence.c` loads the two zlib libraries by path and compares each call's status, remaining and total input and output, checksum, data type and bytes. The deterministic matrix varies compression levels, window and memory settings, wrappers, dictionaries, flush modes, fragmentation and byte patterns. The extended variant adds 5,040 cases covering match thresholds, search budgets and midstream parameter changes. The current script adds another 2,100 level-6 filtered cases. The subsequent writer check compares complete PNGs, callback traces and deterministic API sequences against the unmodified pair. The ordinary performance results in the main report use unmodified compressors.

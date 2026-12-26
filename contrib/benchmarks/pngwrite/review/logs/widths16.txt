@@ -1,0 +1,5 @@
+Series 16 held-out files 60
+Parent trace SHA-256 2b4fc93a39550bd7244eb900c15636ac76fc0966627099c988d06a9b8e90dee3
+sse2 matches parent, profiled rows {'sse2': 27726, 'avx2': 0, 'avx512': 0, 'scalar_or_bypass': 422}
+avx2 matches parent, profiled rows {'sse2': 0, 'avx2': 27726, 'avx512': 0, 'scalar_or_bypass': 422}
+candidate matches parent, profiled rows {'sse2': 0, 'avx2': 121, 'avx512': 27605, 'scalar_or_bypass': 422}

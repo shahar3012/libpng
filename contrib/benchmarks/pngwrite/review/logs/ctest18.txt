@@ -1,0 +1,275 @@
+=== gcc ===
+Internal ctest changing into directory: work/frozen/gcc18
+Test project work/frozen/gcc18
+      Start  1: pngtest
+      Start  2: pngtest-png-3
+ 1/42 Test  #1: pngtest ...................................   Passed    0.01 sec
+      Start  3: pngwritecheck
+ 2/42 Test  #2: pngtest-png-3 .............................   Passed    0.05 sec
+      Start  4: pnggetset
+ 3/42 Test  #4: pnggetset .................................   Passed    0.07 sec
+      Start  5: pngreadend
+ 4/42 Test  #5: pngreadend ................................   Passed    0.04 sec
+      Start  6: pngapngseq
+ 5/42 Test  #6: pngapngseq ................................   Passed    0.10 sec
+      Start  7: pngfilter
+ 6/42 Test  #7: pngfilter .................................   Passed    0.02 sec
+      Start  8: pngvalid-gamma-16-to-8
+ 7/42 Test  #8: pngvalid-gamma-16-to-8 ....................   Passed    0.79 sec
+      Start  9: pngvalid-gamma-alpha-mode
+ 8/42 Test  #3: pngwritecheck .............................   Passed    4.55 sec
+      Start 10: pngvalid-gamma-background
+ 9/42 Test  #9: pngvalid-gamma-alpha-mode .................   Passed    3.98 sec
+      Start 11: pngvalid-gamma-expand16-alpha-mode
+10/42 Test #10: pngvalid-gamma-background .................   Passed    1.70 sec
+      Start 12: pngvalid-gamma-expand16-background
+11/42 Test #11: pngvalid-gamma-expand16-alpha-mode ........   Passed    2.14 sec
+      Start 13: pngvalid-gamma-expand16-transform
+12/42 Test #12: pngvalid-gamma-expand16-background ........   Passed    1.40 sec
+      Start 14: pngvalid-gamma-sbit
+13/42 Test #13: pngvalid-gamma-expand16-transform .........   Passed    0.55 sec
+      Start 15: pngvalid-gamma-threshold
+14/42 Test #15: pngvalid-gamma-threshold ..................   Passed    1.34 sec
+      Start 16: pngvalid-gamma-transform
+15/42 Test #14: pngvalid-gamma-sbit .......................   Passed    1.79 sec
+      Start 17: pngvalid-progressive-interlace-standard
+16/42 Test #16: pngvalid-gamma-transform ..................   Passed    0.69 sec
+      Start 18: pngvalid-progressive-size
+17/42 Test #17: pngvalid-progressive-interlace-standard ...   Passed    0.49 sec
+      Start 19: pngvalid-progressive-standard
+18/42 Test #19: pngvalid-progressive-standard .............   Passed    0.28 sec
+      Start 20: pngvalid-standard
+19/42 Test #20: pngvalid-standard .........................   Passed    0.26 sec
+      Start 21: pngvalid-transform
+20/42 Test #21: pngvalid-transform ........................   Passed    1.48 sec
+      Start 22: pngstest-1.8-none
+21/42 Test #18: pngvalid-progressive-size .................   Passed    3.20 sec
+      Start 23: pngstest-1.8-alpha
+22/42 Test #22: pngstest-1.8-none .........................   Passed   11.52 sec
+      Start 24: pngstest-linear-none
+23/42 Test #23: pngstest-1.8-alpha ........................   Passed   10.76 sec
+      Start 25: pngstest-linear-alpha
+24/42 Test #25: pngstest-linear-alpha .....................   Passed    4.80 sec
+      Start 26: pngstest-none-none
+25/42 Test #26: pngstest-none-none ........................   Passed    6.11 sec
+      Start 27: pngstest-none-alpha
+26/42 Test #24: pngstest-linear-none ......................   Passed   12.46 sec
+      Start 28: pngstest-sRGB-none
+27/42 Test #27: pngstest-none-alpha .......................   Passed    8.49 sec
+      Start 29: pngstest-sRGB-alpha
+28/42 Test #28: pngstest-sRGB-none ........................   Passed   10.60 sec
+      Start 30: pngstest-large-stride
+29/42 Test #30: pngstest-large-stride .....................   Passed    2.30 sec
+      Start 31: pngstest-negative-stride
+30/42 Test #29: pngstest-sRGB-alpha .......................   Passed   10.76 sec
+      Start 32: pngstest-negative-stride-extra
+31/42 Test #31: pngstest-negative-stride ..................   Passed   11.90 sec
+      Start 33: pngunknown-discard
+32/42 Test #33: pngunknown-discard ........................   Passed    0.02 sec
+      Start 34: pngunknown-IDAT
+33/42 Test #34: pngunknown-IDAT ...........................   Passed    0.02 sec
+      Start 35: pngunknown-if-safe
+34/42 Test #35: pngunknown-if-safe ........................   Passed    0.02 sec
+      Start 36: pngunknown-sAPI
+35/42 Test #36: pngunknown-sAPI ...........................   Passed    0.05 sec
+      Start 37: pngunknown-save
+36/42 Test #37: pngunknown-save ...........................   Passed    0.02 sec
+      Start 38: pngunknown-sTER
+37/42 Test #38: pngunknown-sTER ...........................   Passed    0.03 sec
+      Start 39: pngunknown-vpAg
+38/42 Test #39: pngunknown-vpAg ...........................   Passed    0.06 sec
+      Start 40: pngimage-quick
+39/42 Test #40: pngimage-quick ............................   Passed    0.11 sec
+      Start 41: pngimage-full
+40/42 Test #32: pngstest-negative-stride-extra ............   Passed   16.30 sec
+      Start 42: pnginterlace
+41/42 Test #42: pnginterlace ..............................   Passed    0.66 sec
+42/42 Test #41: pngimage-full .............................   Passed   27.82 sec
+
+100% tests passed, 0 tests failed out of 42
+
+Total Test time (real) =  88.88 sec
+
+=== clang ===
+Internal ctest changing into directory: work/frozen/clang18
+Test project work/frozen/clang18
+      Start  1: pngtest
+      Start  2: pngtest-png-3
+ 1/42 Test  #1: pngtest ...................................   Passed    0.02 sec
+      Start  3: pngwritecheck
+ 2/42 Test  #2: pngtest-png-3 .............................   Passed    0.02 sec
+      Start  4: pnggetset
+ 3/42 Test  #4: pnggetset .................................   Passed    0.05 sec
+      Start  5: pngreadend
+ 4/42 Test  #5: pngreadend ................................   Passed    0.02 sec
+      Start  6: pngapngseq
+ 5/42 Test  #6: pngapngseq ................................   Passed    0.10 sec
+      Start  7: pngfilter
+ 6/42 Test  #7: pngfilter .................................   Passed    0.02 sec
+      Start  8: pngvalid-gamma-16-to-8
+ 7/42 Test  #8: pngvalid-gamma-16-to-8 ....................   Passed    0.69 sec
+      Start  9: pngvalid-gamma-alpha-mode
+ 8/42 Test  #3: pngwritecheck .............................   Passed    3.99 sec
+      Start 10: pngvalid-gamma-background
+ 9/42 Test  #9: pngvalid-gamma-alpha-mode .................   Passed    3.63 sec
+      Start 11: pngvalid-gamma-expand16-alpha-mode
+10/42 Test #10: pngvalid-gamma-background .................   Passed    1.50 sec
+      Start 12: pngvalid-gamma-expand16-background
+11/42 Test #12: pngvalid-gamma-expand16-background ........   Passed    1.47 sec
+      Start 13: pngvalid-gamma-expand16-transform
+12/42 Test #11: pngvalid-gamma-expand16-alpha-mode ........   Passed    2.51 sec
+      Start 14: pngvalid-gamma-sbit
+13/42 Test #13: pngvalid-gamma-expand16-transform .........   Passed    1.35 sec
+      Start 15: pngvalid-gamma-threshold
+14/42 Test #14: pngvalid-gamma-sbit .......................   Passed    2.29 sec
+      Start 16: pngvalid-gamma-transform
+15/42 Test #15: pngvalid-gamma-threshold ..................   Passed    1.39 sec
+      Start 17: pngvalid-progressive-interlace-standard
+16/42 Test #17: pngvalid-progressive-interlace-standard ...   Passed    0.71 sec
+      Start 18: pngvalid-progressive-size
+17/42 Test #16: pngvalid-gamma-transform ..................   Passed    1.66 sec
+      Start 19: pngvalid-progressive-standard
+18/42 Test #19: pngvalid-progressive-standard .............   Passed    0.75 sec
+      Start 20: pngvalid-standard
+19/42 Test #20: pngvalid-standard .........................   Passed    1.29 sec
+      Start 21: pngvalid-transform
+20/42 Test #18: pngvalid-progressive-size .................   Passed    2.75 sec
+      Start 22: pngstest-1.8-none
+21/42 Test #21: pngvalid-transform ........................   Passed    2.06 sec
+      Start 23: pngstest-1.8-alpha
+22/42 Test #23: pngstest-1.8-alpha ........................   Passed    5.45 sec
+      Start 24: pngstest-linear-none
+23/42 Test #22: pngstest-1.8-none .........................   Passed   12.24 sec
+      Start 25: pngstest-linear-alpha
+24/42 Test #24: pngstest-linear-none ......................   Passed    5.17 sec
+      Start 26: pngstest-none-none
+25/42 Test #25: pngstest-linear-alpha .....................   Passed    5.36 sec
+      Start 27: pngstest-none-alpha
+26/42 Test #27: pngstest-none-alpha .......................   Passed    5.60 sec
+      Start 28: pngstest-sRGB-none
+27/42 Test #26: pngstest-none-none ........................   Passed   11.80 sec
+      Start 29: pngstest-sRGB-alpha
+28/42 Test #28: pngstest-sRGB-none ........................   Passed    9.39 sec
+      Start 30: pngstest-large-stride
+29/42 Test #30: pngstest-large-stride .....................   Passed    2.74 sec
+      Start 31: pngstest-negative-stride
+30/42 Test #29: pngstest-sRGB-alpha .......................   Passed   11.22 sec
+      Start 32: pngstest-negative-stride-extra
+31/42 Test #32: pngstest-negative-stride-extra ............   Passed   10.30 sec
+      Start 33: pngunknown-discard
+32/42 Test #33: pngunknown-discard ........................   Passed    0.01 sec
+      Start 34: pngunknown-IDAT
+33/42 Test #34: pngunknown-IDAT ...........................   Passed    0.01 sec
+      Start 35: pngunknown-if-safe
+34/42 Test #35: pngunknown-if-safe ........................   Passed    0.01 sec
+      Start 36: pngunknown-sAPI
+35/42 Test #36: pngunknown-sAPI ...........................   Passed    0.01 sec
+      Start 37: pngunknown-save
+36/42 Test #37: pngunknown-save ...........................   Passed    0.01 sec
+      Start 38: pngunknown-sTER
+37/42 Test #38: pngunknown-sTER ...........................   Passed    0.04 sec
+      Start 39: pngunknown-vpAg
+38/42 Test #39: pngunknown-vpAg ...........................   Passed    0.01 sec
+      Start 40: pngimage-quick
+39/42 Test #40: pngimage-quick ............................   Passed    0.03 sec
+      Start 41: pngimage-full
+40/42 Test #31: pngstest-negative-stride ..................   Passed   20.87 sec
+      Start 42: pnginterlace
+41/42 Test #42: pnginterlace ..............................   Passed    0.65 sec
+42/42 Test #41: pngimage-full .............................   Passed   33.42 sec
+
+100% tests passed, 0 tests failed out of 42
+
+Total Test time (real) =  92.54 sec
+
+=== sanitize ===
+Internal ctest changing into directory: work/frozen/sanitize18
+Test project work/frozen/sanitize18
+      Start  1: pngtest
+      Start  2: pngtest-png-3
+ 1/42 Test  #1: pngtest ...................................   Passed    0.08 sec
+      Start  3: pngwritecheck
+ 2/42 Test  #2: pngtest-png-3 .............................   Passed    0.09 sec
+      Start  4: pnggetset
+ 3/42 Test  #4: pnggetset .................................   Passed    0.12 sec
+      Start  5: pngreadend
+ 4/42 Test  #5: pngreadend ................................   Passed    0.17 sec
+      Start  6: pngapngseq
+ 5/42 Test  #6: pngapngseq ................................   Passed    0.92 sec
+      Start  7: pngfilter
+ 6/42 Test  #7: pngfilter .................................   Passed    0.06 sec
+      Start  8: pngvalid-gamma-16-to-8
+ 7/42 Test  #8: pngvalid-gamma-16-to-8 ....................   Passed    1.86 sec
+      Start  9: pngvalid-gamma-alpha-mode
+ 8/42 Test  #3: pngwritecheck .............................   Passed   10.88 sec
+      Start 10: pngvalid-gamma-background
+ 9/42 Test  #9: pngvalid-gamma-alpha-mode .................   Passed   10.29 sec
+      Start 11: pngvalid-gamma-expand16-alpha-mode
+10/42 Test #10: pngvalid-gamma-background .................   Passed    3.82 sec
+      Start 12: pngvalid-gamma-expand16-background
+11/42 Test #12: pngvalid-gamma-expand16-background ........   Passed    3.88 sec
+      Start 13: pngvalid-gamma-expand16-transform
+12/42 Test #13: pngvalid-gamma-expand16-transform .........   Passed    3.36 sec
+      Start 14: pngvalid-gamma-sbit
+13/42 Test #11: pngvalid-gamma-expand16-alpha-mode ........   Passed   12.64 sec
+      Start 15: pngvalid-gamma-threshold
+14/42 Test #15: pngvalid-gamma-threshold ..................   Passed    3.91 sec
+      Start 16: pngvalid-gamma-transform
+15/42 Test #16: pngvalid-gamma-transform ..................   Passed    3.31 sec
+      Start 17: pngvalid-progressive-interlace-standard
+16/42 Test #14: pngvalid-gamma-sbit .......................   Passed   12.45 sec
+      Start 18: pngvalid-progressive-size
+17/42 Test #17: pngvalid-progressive-interlace-standard ...   Passed    2.04 sec
+      Start 19: pngvalid-progressive-standard
+18/42 Test #19: pngvalid-progressive-standard .............   Passed    2.00 sec
+      Start 20: pngvalid-standard
+19/42 Test #20: pngvalid-standard .........................   Passed    1.89 sec
+      Start 21: pngvalid-transform
+20/42 Test #18: pngvalid-progressive-size .................   Passed   10.50 sec
+      Start 22: pngstest-1.8-none
+21/42 Test #21: pngvalid-transform ........................   Passed    7.89 sec
+      Start 23: pngstest-1.8-alpha
+22/42 Test #23: pngstest-1.8-alpha ........................   Passed   16.07 sec
+      Start 24: pngstest-linear-none
+23/42 Test #22: pngstest-1.8-none .........................   Passed   21.00 sec
+      Start 25: pngstest-linear-alpha
+24/42 Test #25: pngstest-linear-alpha .....................   Passed   15.66 sec
+      Start 26: pngstest-none-none
+25/42 Test #24: pngstest-linear-none ......................   Passed   24.69 sec
+      Start 27: pngstest-none-alpha
+26/42 Test #26: pngstest-none-none ........................   Passed   24.04 sec
+      Start 28: pngstest-sRGB-none
+27/42 Test #27: pngstest-none-alpha .......................   Passed   19.71 sec
+      Start 29: pngstest-sRGB-alpha
+28/42 Test #29: pngstest-sRGB-alpha .......................   Passed   20.19 sec
+      Start 30: pngstest-large-stride
+29/42 Test #28: pngstest-sRGB-none ........................   Passed   23.44 sec
+      Start 31: pngstest-negative-stride
+30/42 Test #30: pngstest-large-stride .....................   Passed    7.77 sec
+      Start 32: pngstest-negative-stride-extra
+31/42 Test #31: pngstest-negative-stride ..................   Passed   34.07 sec
+      Start 33: pngunknown-discard
+32/42 Test #33: pngunknown-discard ........................   Passed    0.05 sec
+      Start 34: pngunknown-IDAT
+33/42 Test #34: pngunknown-IDAT ...........................   Passed    0.08 sec
+      Start 35: pngunknown-if-safe
+34/42 Test #35: pngunknown-if-safe ........................   Passed    0.11 sec
+      Start 36: pngunknown-sAPI
+35/42 Test #36: pngunknown-sAPI ...........................   Passed    0.39 sec
+      Start 37: pngunknown-save
+36/42 Test #37: pngunknown-save ...........................   Passed    0.15 sec
+      Start 38: pngunknown-sTER
+37/42 Test #38: pngunknown-sTER ...........................   Passed    0.04 sec
+      Start 39: pngunknown-vpAg
+38/42 Test #39: pngunknown-vpAg ...........................   Passed    0.08 sec
+      Start 40: pngimage-quick
+39/42 Test #40: pngimage-quick ............................   Passed    0.29 sec
+      Start 41: pngimage-full
+40/42 Test #32: pngstest-negative-stride-extra ............   Passed   32.73 sec
+      Start 42: pnginterlace
+41/42 Test #42: pnginterlace ..............................   Passed    5.10 sec
+42/42 Test #41: pngimage-full .............................   Passed  217.50 sec
+
+100% tests passed, 0 tests failed out of 42
+
+Total Test time (real) = 381.91 sec

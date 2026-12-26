@@ -1,0 +1,10 @@
+PASS configure 18
+# TOTAL: 41
+# PASS:  41
+# FAIL:  0
+ci_verify_configure.sh: ## END OF BUILD ##
+PASS configure 16
+# TOTAL: 39
+# PASS:  39
+# FAIL:  0
+ci_verify_configure.sh: ## END OF BUILD ##

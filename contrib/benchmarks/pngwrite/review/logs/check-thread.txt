@@ -1,0 +1,12 @@
+threads=8 encodes=512
+Series 18, first-call concurrency with ThreadSanitizer
+threads=8 encodes=512
+threads=8 encodes=512
+threads=8 encodes=512
+All output identical for 18
+threads=8 encodes=512
+Series 16, first-call concurrency with ThreadSanitizer
+threads=8 encodes=512
+threads=8 encodes=512
+threads=8 encodes=512
+All output identical for 16

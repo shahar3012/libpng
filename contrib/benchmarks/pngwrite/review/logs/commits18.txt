@@ -1,0 +1,5 @@
+98a15bb5a5da67b52551c405a84bd91d8e18d60e test: Check adaptive write filters against a reference predictor
+a3bf4a7e4884f20361d104de7bedd7f9ca5d4538 perf: Score adaptive write filters together and emit the winner
+2cd4c821d85a451c9f60e8df1ac451d2f9761955 perf: Vectorize write filters with SSE2 and AArch64 NEON
+3680130db33e2f0c0f7e308e9f9c6a1a64161146 perf: Dispatch wide write filters to AVX2 and AVX-512BW on x86
+99dec268082ab72539ac7528809fb6c5a28f210c perf: Exchange BGRA8 channels a pixel at a time on write

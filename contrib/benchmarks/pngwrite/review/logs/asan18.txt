@@ -1,0 +1,9 @@
+Series 18, base18 using Clang address,undefined
+    libpng18.so.18 => baseline/base18/libpng18.so.18
+libpng=1.8.0.git cases=8193 runs=8386 alloc-failures=27 write-failures=163 simple=120 warnings=16 errors=190 flushes=11747 transforms=26136 output=48621339 flush-probe-errors=2 animations=1 unreleased-frame-blocks=4 unreleased-frame-bytes=7180
+0420e8c69481fcd43153c3f1ca36e2918f4f2010a694dd2be15e88db5422758d  work/checks/asan18/base18.trace
+Series 18, sanitize18 using Clang address,undefined
+    libpng18.so.18 => work/frozen/sanitize18/libpng18.so.18
+libpng=1.8.0.git cases=8193 runs=8386 alloc-failures=27 write-failures=163 simple=120 warnings=16 errors=190 flushes=11747 transforms=26136 output=48621339 flush-probe-errors=2 animations=1 unreleased-frame-blocks=4 unreleased-frame-bytes=7180
+0420e8c69481fcd43153c3f1ca36e2918f4f2010a694dd2be15e88db5422758d  work/checks/asan18/sanitize18.trace
+PASS 18 sanitizer differential

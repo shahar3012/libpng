@@ -1,0 +1,33 @@
+Input digests checked 481
+Resolving clients against baseline/base16
+libpng16.so.16 => baseline/base16/libpng16.so.16
+libz.so.1 => /lib/x86_64-linux-gnu/libz.so.1
+Resolving clients against work/native/v16/experiment-libs
+libpng16.so.16 => work/native/v16/experiment-libs/libpng16.so.16
+libz.so.1 => work/native/v16/experiment-libs/libz.so.1
+Verified 481 PNGs, 175573787 pixels, 588957016 inflated bytes, 31009955 file bytes
+Verified 481 PNGs, 175573787 pixels, 588957016 inflated bytes, 31009955 file bytes
+default files 481 bytes 31009955 trace 6ebdd0959909487979b8ce365f98ee6d5c020770162e0efa25c53bda2e092023 identical
+level1 files 60 bytes 7237867 trace 58ce2d59fcd300d57813ff42f6753e29a59f9ffb72b073b6fa4d51ed5b533118 identical
+level3 files 60 bytes 6721491 trace e106514c6860b53b5779e8c6921abe66690ec634b024d1c9bb4701cdb1578dd0 identical
+level6 files 60 bytes 6011216 trace 2b4fc93a39550bd7244eb900c15636ac76fc0966627099c988d06a9b8e90dee3 identical
+explicit-default files 60 bytes 6011216 trace 2b4fc93a39550bd7244eb900c15636ac76fc0966627099c988d06a9b8e90dee3 identical
+grow files 60 bytes 6011216 trace 2b4fc93a39550bd7244eb900c15636ac76fc0966627099c988d06a9b8e90dee3 identical
+count files 60 bytes 6011216 trace 2b4fc93a39550bd7244eb900c15636ac76fc0966627099c988d06a9b8e90dee3 identical
+bgr files 60 bytes 6015530 trace 32ca0431cdd65235cfb51e86677397962c6877b489aeb34cdf7678b9c033c6d0 identical
+bgr-sub-fast files 60 bytes 7825860 trace 2fe794779ec24782c193e8b403a3bcea7c3b293a2f2fb1c7809810013dad7695 identical
+filter0 files 60 bytes 6011216 trace 2b4fc93a39550bd7244eb900c15636ac76fc0966627099c988d06a9b8e90dee3 identical
+filter1 files 60 bytes 7814787 trace 12c94e535e0bade515808323255fe7f09acae9bddbe318ac2a970c222e88fa66 identical
+filter2 files 60 bytes 7814787 trace 12c94e535e0bade515808323255fe7f09acae9bddbe318ac2a970c222e88fa66 identical
+filter3 files 60 bytes 7814787 trace 12c94e535e0bade515808323255fe7f09acae9bddbe318ac2a970c222e88fa66 identical
+filter4 files 60 bytes 7814787 trace 12c94e535e0bade515808323255fe7f09acae9bddbe318ac2a970c222e88fa66 identical
+filter8 files 60 bytes 7207782 trace e140d9d113db99d63da3233ad674019cda4bad4b103f8bace478a5947f5a660f identical
+filter16 files 60 bytes 6350829 trace 20c8837772f3d3e8ce5b64b69741c6c9997e62c106cab22a820c301d3640888a identical
+filter32 files 60 bytes 6298925 trace c61762f59605229d23df788a30af0212991626eca7698ce308cd6b8f3c6de4d6 identical
+filter56 files 60 bytes 6126584 trace c1314c19443970238e40866e2646bfb09458b92af884ebe3d2c27efaaf411f64 identical
+filter64 files 60 bytes 6847289 trace def362c2ee6c3ee597ed8eb9206c60fcfd813152875e204630c4b3b4745e6bd8 identical
+filter128 files 60 bytes 6108560 trace fb4ddca20994e3033e74c312cb657e770828cc2de1bb2e6d56f8bb976481ee96 identical
+filter248 files 60 bytes 6011216 trace 2b4fc93a39550bd7244eb900c15636ac76fc0966627099c988d06a9b8e90dee3 identical
+libpng=1.6.60.git cases=4097 runs=4286 alloc-failures=27 write-failures=160 simple=120 warnings=16 errors=187 flushes=5875 transforms=12758 output=24551991 flush-probe-errors=2 animations=0 unreleased-frame-blocks=0 unreleased-frame-bytes=0
+libpng=1.6.60.git cases=4097 runs=4286 alloc-failures=27 write-failures=160 simple=120 warnings=16 errors=187 flushes=5875 transforms=12758 output=24551991 flush-probe-errors=2 animations=0 unreleased-frame-blocks=0 unreleased-frame-bytes=0
+Sequence trace b9976193982b271e66644dd252c6b733b6fae753809fb8a38b2ee8bdabad04bc identical

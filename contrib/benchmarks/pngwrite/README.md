@@ -1,5 +1,11 @@
 # Testing the PNG writer
 
+The [current review](review/README.md) covers the proposed [1.8](https://github.com/shahar3012/libpng/tree/99dec268082ab72539ac7528809fb6c5a28f210c) and [1.6](https://github.com/shahar3012/libpng/tree/29c71b7bf4847edc80acc44857af0faa1ab58794) write filters. See the [compatibility checks](review/VERIFY.md), [raw timing data](review/raw), [reproduction steps](review/REPRODUCE.md) and [separate compressor experiment](review/COMPRESSION.md).
+
+## Earlier measurements
+
+The rest of this page documents the previous revisions. Their measurements use different executables and timing runs.
+
 This directory contains external Linux tools for the [1.8](https://github.com/shahar3012/libpng/tree/optimize-libpng18) and [1.6](https://github.com/shahar3012/libpng/tree/optimize-libpng16) write optimizations. There are no changes to the normal library build in this benchmark commit. The library branches each have their own `pngwritecheck` regression test.
 
 * [Read the measurements and limitations](RESULTS.md) for both series.

@@ -1,0 +1,6 @@
+baseline/foreign-aarch64-macos/before18/libpng18.dylib: Mach-O 64-bit arm64 dynamically linked shared library, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|NO_REEXPORTED_DYLIBS>
+baseline/foreign-aarch64-macos/after18/libpng18.dylib: Mach-O 64-bit arm64 dynamically linked shared library, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|NO_REEXPORTED_DYLIBS>
+baseline/foreign-aarch64-macos/before16/libpng16.dylib: Mach-O 64-bit arm64 dynamically linked shared library, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|NO_REEXPORTED_DYLIBS>
+baseline/foreign-aarch64-macos/after16/libpng16.dylib: Mach-O 64-bit arm64 dynamically linked shared library, flags:<NOUNDEFS|DYLDLINK|TWOLEVEL|NO_REEXPORTED_DYLIBS>
+18 b'@rpath/libpng18.18.dylib' 417 b'@rpath/libpng18.18.dylib' 417
+16 b'@rpath/libpng16.16.dylib' 395 b'@rpath/libpng16.16.dylib' 395

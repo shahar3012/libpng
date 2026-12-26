@@ -1,0 +1,15 @@
+libpng-1.6.60.git/pngwsimd.h
+libpng-1.6.60.git/pngwfilter.h
+libpng-1.6.60.git/arm/filter_write.h
+libpng-1.6.60.git/intel/filter_write.h
+libpng-1.6.60.git/tests/pngwritecheck
+libpng-1.6.60.git/contrib/libtests/pngwritecheck.c
+PASS dist series 16
+PASS version series 18
+PASS gcc series 18
+PASS clang series 18
+PASS std series 18
+PASS version series 16
+PASS gcc series 16
+PASS clang series 16
+PASS std series 16

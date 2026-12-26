@@ -1,0 +1,30 @@
+pngwritecheck: all filtered bytes match
+PASS 18 original
+pngwritecheck: all filtered bytes match
+PASS 18 scalar
+pngwritecheck: all filtered bytes match
+PASS 18 sse
+pngwritecheck: all filtered bytes match
+PASS 18 wide
+pngwritecheck: all filtered bytes match
+PASS 16 original
+pngwritecheck: all filtered bytes match
+PASS 16 scalar
+pngwritecheck: all filtered bytes match
+PASS 16 sse
+pngwritecheck: all filtered bytes match
+PASS 16 wide
+Comparing default writes in successive commits of 18
+PASS 18 phase-scalar
+PASS 18 phase-sse
+PASS 18 phase-wide
+PASS 18 scalar
+PASS 18 candidate
+f1729018e4fccb8495f4aa4ff619ecf7d7db715fac13479aec54d43be44eb416  work/checks/stages/parent18.trace
+Comparing default writes in successive commits of 16
+PASS 16 phase-scalar
+PASS 16 phase-sse
+PASS 16 phase-wide
+PASS 16 scalar
+PASS 16 candidate
+6ebdd0959909487979b8ce365f98ee6d5c020770162e0efa25c53bda2e092023  work/checks/stages/parent16.trace

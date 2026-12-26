@@ -1,0 +1,6 @@
+18 identical exported symbols with versions: 272
+18 identical SONAME and dependencies: libz.so.1 libm.so.6 libc.so.6 libpng18.so.18
+18 abidiff OK
+16 identical exported symbols with versions: 257
+16 identical SONAME and dependencies: libz.so.1 libm.so.6 libc.so.6 libpng16.so.16
+16 abidiff OK

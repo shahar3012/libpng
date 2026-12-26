@@ -1,0 +1,16 @@
+Series 18 synthetic
+Verified 21 PNGs, 47156488 pixels, 177205579 inflated bytes, 5423765 file bytes
+Verified 21 PNGs, 47156488 pixels, 177205579 inflated bytes, 5423765 file bytes
+1686ba9e3a247b9f20c42d479733f1c6e58410c27150319356588d3e00bf7f86  work/checks/synthetic-check18.trace
+Series 18 narrow-rows
+Verified 14 PNGs, 917504 pixels, 2015233 inflated bytes, 1723981 file bytes
+Verified 14 PNGs, 917504 pixels, 2015233 inflated bytes, 1723981 file bytes
+d02aa858251d56ba23bb91a1d90c47eb8bceef855eb0f08d492766d961102539  work/checks/narrow-rows-check18.trace
+Series 16 synthetic
+Verified 21 PNGs, 47156488 pixels, 177205579 inflated bytes, 5423765 file bytes
+Verified 21 PNGs, 47156488 pixels, 177205579 inflated bytes, 5423765 file bytes
+69ddc37b92f7127423a86ed6221501ff3778df5f5515e66eb0ac0a274b8f8987  work/checks/synthetic-check16.trace
+Series 16 narrow-rows
+Verified 14 PNGs, 917504 pixels, 2015233 inflated bytes, 1723981 file bytes
+Verified 14 PNGs, 917504 pixels, 2015233 inflated bytes, 1723981 file bytes
+2280fe29ec9f811d1935e9eac551099f5dac3c19af3c26c322fd85517f25ff6b  work/checks/narrow-rows-check16.trace

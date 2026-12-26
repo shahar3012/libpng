@@ -1,0 +1,29 @@
+Case dist-parent18
+make[1]: *** No rule to make target 'ANNOUNCE', needed by 'distdir-am'.  Stop.
+No candidate-specific release file is missing:
+ANNOUNCE
+AUTHORS
+INSTALL
+LICENSE
+README
+TODO
+TRADEMARK
+libpng-manual.txt
+Case dist18
+make[1]: *** No rule to make target 'ANNOUNCE', needed by 'distdir-am'.  Stop.
+pngwsimd.h
+pngwfilter.h
+arm/filter_write.h
+intel/filter_write.h
+contrib/libtests/pngwritecheck.c
+tests/pngwritecheck
+No candidate-specific release file is missing:
+ANNOUNCE
+AUTHORS
+INSTALL
+LICENSE
+README
+TODO
+TRADEMARK
+libpng-manual.txt
+Matching missing files on the original 1.8 tree and the proposed branch.

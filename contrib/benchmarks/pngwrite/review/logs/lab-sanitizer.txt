@@ -1,0 +1,2 @@
+20000 Adler-32 cases matched
+8400 streams, 875971 calls, 107582191 output bytes identical

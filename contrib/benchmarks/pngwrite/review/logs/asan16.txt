@@ -1,0 +1,9 @@
+Series 16, base16 using Clang address,undefined
+    libpng16.so.16 => baseline/base16/libpng16.so.16
+libpng=1.6.60.git cases=8193 runs=8385 alloc-failures=27 write-failures=163 simple=120 warnings=16 errors=190 flushes=11747 transforms=26136 output=48367824 flush-probe-errors=2 animations=0 unreleased-frame-blocks=0 unreleased-frame-bytes=0
+46ebb715c0de0e712bb1ded8b262b36be86a7889820dd7fe17cf4e7d89ed83a5  work/checks/asan16/base16.trace
+Series 16, sanitize16 using Clang address,undefined
+    libpng16.so.16 => work/frozen/sanitize16/libpng16.so.16
+libpng=1.6.60.git cases=8193 runs=8385 alloc-failures=27 write-failures=163 simple=120 warnings=16 errors=190 flushes=11747 transforms=26136 output=48367824 flush-probe-errors=2 animations=0 unreleased-frame-blocks=0 unreleased-frame-bytes=0
+46ebb715c0de0e712bb1ded8b262b36be86a7889820dd7fe17cf4e7d89ed83a5  work/checks/asan16/sanitize16.trace
+PASS 16 sanitizer differential

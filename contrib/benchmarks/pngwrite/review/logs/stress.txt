@@ -1,0 +1,27 @@
+18 parent threads
+d47e4701542715635dd9e66e33e6c463ded13a1a1a66699bdcc3b07e7f9de6b2  work/checks/18-parent-threads
+18 candidate threads
+d47e4701542715635dd9e66e33e6c463ded13a1a1a66699bdcc3b07e7f9de6b2  work/checks/18-candidate-threads
+18 parent long
+f2152736daf96bdf7046dc78b780dbc58ed477aca53e9ddd0930599275f4a5a7  work/checks/18-parent-long
+18 candidate long
+f2152736daf96bdf7046dc78b780dbc58ed477aca53e9ddd0930599275f4a5a7  work/checks/18-candidate-long
+16 parent threads
+d47e4701542715635dd9e66e33e6c463ded13a1a1a66699bdcc3b07e7f9de6b2  work/checks/16-parent-threads
+16 candidate threads
+d47e4701542715635dd9e66e33e6c463ded13a1a1a66699bdcc3b07e7f9de6b2  work/checks/16-candidate-threads
+16 parent long
+f2152736daf96bdf7046dc78b780dbc58ed477aca53e9ddd0930599275f4a5a7  work/checks/16-parent-long
+16 candidate long
+f2152736daf96bdf7046dc78b780dbc58ed477aca53e9ddd0930599275f4a5a7  work/checks/16-candidate-long
+PASS vectors 18
+PASS vectors 16
+PASS dispatch
+PASS 18 threads
+rowbytes=131072 rows=32770 calls=1573161 bytes=4302046446 size_t=8
+rowbytes=131072 rows=32770 calls=1573161 bytes=4302046446 size_t=8
+PASS 18 long
+PASS 16 threads
+rowbytes=131072 rows=32770 calls=1573161 bytes=4302046446 size_t=8
+rowbytes=131072 rows=32770 calls=1573161 bytes=4302046446 size_t=8
+PASS 16 long

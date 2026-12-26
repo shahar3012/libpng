@@ -1,0 +1,6 @@
+baseline/cross-aarch64/check18: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, with debug_info, not stripped
+pngwritecheck: all filtered bytes match
+PASS aarch64 18
+baseline/cross-aarch64/check16: ELF 64-bit LSB executable, ARM aarch64, version 1 (SYSV), statically linked, with debug_info, not stripped
+pngwritecheck: all filtered bytes match
+PASS aarch64 16
