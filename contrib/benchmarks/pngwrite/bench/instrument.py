@@ -106,7 +106,41 @@ if args.profile:
     ]:
         i = s.index("{", s.rindex("\npng_write_" + name + "(")) + 1
         s = s[:i] + "\n   " + hook + s[i:]
-    if "png_write_filters *simd" in s:
+    if "const png_write_filters *filters = &png_scalar_filters;" in s:
+        s = s.replace(
+            "int type, fixed, repeated;",
+            "int type, fixed, repeated = 0, scored = 0;",
+        )
+        s = s.replace(
+            "      png_score_first_pixel(png_ptr->",
+            "      scored = 1;\n      png_score_first_pixel(png_ptr->",
+        ).replace(
+            "         best_row = png_filter_tiny_row(",
+            "         scored = 1;\n         best_row = png_filter_tiny_row(",
+        )
+        i = s.index("\nemit:", s.index("\npng_write_find_filter(")) + len("\nemit:")
+        s = (
+            s[:i]
+            + """
+#ifdef PNG_W_SIMD
+   bench_path(filters == &png_scalar_filters ? 0 :
+#  ifdef PNG_W_MULTIVERSION
+       filters == &png_write_filters_avx512 ? 3 :
+       filters == &png_write_filters_avx2 ? 2 :
+#  endif
+#  ifdef PNG_W_NEON
+       4,
+#  else
+       1,
+#  endif
+       scored, repeated);
+#else
+   bench_path(0, scored, repeated);
+#endif
+"""
+            + s[i:]
+        )
+    elif "png_write_filters *simd" in s:
         s = s.replace("int type, fixed, repeated;", "int type, fixed, repeated = 0;")
         i = s.index("\nemit:", s.index("\npng_write_find_filter(")) + len("\nemit:")
         s = (

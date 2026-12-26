@@ -12,6 +12,7 @@ for arg in ["parent", "before", "candidate", "after", "out"]:
     cli.add_argument(arg, type=Path)
 cli.add_argument("--cc", default=os.getenv("CC", "cc"))
 cli.add_argument("--zlib", default="-lz")
+cli.add_argument("--client-zlib", help="Shared zlib for dynamic old-header clients")
 cli.add_argument("--kernel", action="store_true")
 cli.add_argument("--no-profile", action="store_true")
 a = cli.parse_args()
@@ -68,7 +69,7 @@ for cname in ["pngwritebench", "sequences", "stress"]:
             here / (cname + ".c"),
             "-L" + str(a.before),
             "-lpng" + a.series,
-            a.zlib,
+            a.client_zlib or a.zlib,
             "-lm",
             "-pthread",
             "-o",

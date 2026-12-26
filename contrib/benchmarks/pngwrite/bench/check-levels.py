@@ -15,6 +15,7 @@ cli.add_argument(
     type=Path,
     default=Path(__file__).resolve().parents[1] / "manifest.csv",
 )
+cli.add_argument("--levels", nargs="+", default=("default", "-1", "1", "3", "6"))
 a = cli.parse_args()
 with a.manifest.open() as f:
     rows = [r for r in csv.DictReader(f) if r["split"] == "test"]
@@ -29,7 +30,7 @@ with tempfile.TemporaryDirectory() as tmp:
     trace = root / "trace"
     for label in ("parent", "candidate"):
         (root / label).mkdir()
-    for level in ("default", "-1", "1", "3", "6"):
+    for level in a.levels:
         options = [] if level == "default" else ["--level=" + level]
         for name, flag in (("parent", "--record="), ("candidate", "--compare=")):
             dest = root / name

@@ -20,6 +20,8 @@ for path in sorted((a.results / "raw" / "paired").glob("*.csv")):
     mode = path.stem[:-2]
     expected_files, pairs = {
         "scans": (5, 41),
+        "classic": (60, 15),
+        "portable": (60, 15),
         "bgra": (31, 15),
         "decode": (60, 15),
         "column": (3, 15),

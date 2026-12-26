@@ -161,9 +161,10 @@ exercise(unsigned int w)
 int
 main(void)
 {
-   static const unsigned int edges[] = {16,   32,   64,    96,    128,
-                                        192,  256,  512,   1024,  2048,
-                                        4096, 8192, 16384, 32768, 65536};
+   static const unsigned int edges[] = {
+       16, 32, 64, 96, 128, 192, 256, 480, 512, 960,
+       1024, 1440, 2048, 4096, 8192, 16384, 32768, 65536
+   };
    unsigned int i;
    int d;
    init_guards();
