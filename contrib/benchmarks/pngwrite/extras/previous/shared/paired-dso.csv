@@ -1,0 +1,5 @@
+series,mode,clock,files,pairs,before_s,after_s,speedup,median_paired,output_bytes
+16,classic,wall,60,15,1.699029,1.707785,0.99487,1.00336,6011216
+16,classic,cpu,60,15,1.690114,1.703411,0.99219,1.00333,6011216
+18,classic,wall,60,15,1.836808,1.821505,1.0084,0.99837,6011216
+18,classic,cpu,60,15,1.828541,1.820986,1.00415,0.99637,6011216

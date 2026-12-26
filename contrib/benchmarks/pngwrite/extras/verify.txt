@@ -1,0 +1,82 @@
+Training on 180 images per library revision
+generate zlib flags complete
+generate zlib enhanced complete
+generate png_static parent18 complete
+libpng 1.8.0.git, zlib 1.3.1
+libpng warning: iCCP: duplicate
+parent18 generated writer and flags profiles
+generate png_static candidate18 complete
+libpng 1.8.0.git, zlib 1.3.1
+libpng warning: iCCP: duplicate
+candidate18 generated writer and enhanced profiles
+generate png_static parent16 complete
+libpng 1.6.60.git, zlib 1.3.1
+libpng warning: iCCP: duplicate
+parent16 generated writer and flags profiles
+generate png_static candidate16 complete
+libpng 1.6.60.git, zlib 1.3.1
+libpng warning: iCCP: duplicate
+candidate16 generated writer and enhanced profiles
+use zlib flags complete
+use zlib enhanced complete
+use png_static parent18 complete
+use png_static candidate18 complete
+use png_static parent16 complete
+use png_static candidate16 complete
+PGO flags against the system 1.3.1 library
+20000 Adler-32 cases matched
+8400 streams, 866051 calls, 106407266 output bytes identical
+PGO enhanced against the system 1.3.1 library
+20000 Adler-32 cases matched
+8400 streams, 866051 calls, 106407266 output bytes identical
+Checking series 18
+libpng 1.8.0.git, zlib 1.3.1
+parent passed 60 files
+libpng 1.8.0.git, zlib 1.3.1
+filters passed 60 files
+libpng 1.8.0.git, zlib 1.3.1
+writer_pgo passed 60 files
+libpng 1.8.0.git, zlib 1.3.1
+stock_pgo passed 60 files
+libpng 1.8.0.git, zlib 1.3.1
+filtered_pgo passed 60 files
+libpng 1.8.0.git, zlib 1.3.1
+combined passed 60 files
+libpng 1.8.0.git, zlib 1.3.1
+candidate passed 60 files
+Reference trace a12a6a47d7fb7b8c5f60d2fc0c4f0d465133c6572461319d14ba78fb554bffbd
+Checking series 16
+libpng 1.6.60.git, zlib 1.3.1
+parent passed 60 files
+libpng 1.6.60.git, zlib 1.3.1
+filters passed 60 files
+libpng 1.6.60.git, zlib 1.3.1
+writer_pgo passed 60 files
+libpng 1.6.60.git, zlib 1.3.1
+stock_pgo passed 60 files
+libpng 1.6.60.git, zlib 1.3.1
+filtered_pgo passed 60 files
+libpng 1.6.60.git, zlib 1.3.1
+combined passed 60 files
+libpng 1.6.60.git, zlib 1.3.1
+candidate passed 60 files
+Reference trace 2b4fc93a39550bd7244eb900c15636ac76fc0966627099c988d06a9b8e90dee3
+
+All 481, series 18
+libpng 1.8.0.git, zlib 1.3.1
+libpng warning: iCCP: duplicate
+libpng warning: iCCP: profile 'ICC Profile': 1000000h: invalid rendering intent
+f1729018e4fccb8495f4aa4ff619ecf7d7db715fac13479aec54d43be44eb416
+libpng 1.8.0.git, zlib 1.3.1
+libpng warning: iCCP: duplicate
+libpng warning: iCCP: profile 'ICC Profile': 1000000h: invalid rendering intent
+18 matched
+All 481, series 16
+libpng 1.6.60.git, zlib 1.3.1
+libpng warning: iCCP: duplicate
+libpng warning: iCCP: profile 'ICC Profile': 1000000h: invalid rendering intent
+6ebdd0959909487979b8ce365f98ee6d5c020770162e0efa25c53bda2e092023
+libpng 1.6.60.git, zlib 1.3.1
+libpng warning: iCCP: duplicate
+libpng warning: iCCP: profile 'ICC Profile': 1000000h: invalid rendering intent
+16 matched

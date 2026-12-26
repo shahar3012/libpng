@@ -1,5 +1,7 @@
 # Testing the PNG writer
 
+[Upstream 1.8 PR #1048](https://github.com/pnggroup/libpng/pull/1048) · [Upstream 1.6 PR #1047](https://github.com/pnggroup/libpng/pull/1047) · [Verified Git trees](requests/tree-checks.txt) · [Follow-up tests and measurements](extras/README.md)
+
 The [current review](review/README.md) covers the proposed [1.8](https://github.com/shahar3012/libpng/tree/99dec268082ab72539ac7528809fb6c5a28f210c) and [1.6](https://github.com/shahar3012/libpng/tree/29c71b7bf4847edc80acc44857af0faa1ab58794) write filters. See the [compatibility checks](review/VERIFY.md), [raw timing data](review/raw), [reproduction steps](review/REPRODUCE.md) and [separate compressor experiment](review/COMPRESSION.md).
 
 ## Earlier measurements

@@ -1,0 +1,19 @@
+Debian clang version 19.1.7 (3+b1)
+Instrumenting series 18 candidate
+pngwritecheck: all filtered bytes match
+libpng=1.8.0.git cases=4097 runs=4287 alloc-failures=27 write-failures=160 simple=120 warnings=16 errors=187 flushes=5875 transforms=12758 output=24663949 flush-probe-errors=2 animations=1 unreleased-frame-blocks=4 unreleased-frame-bytes=7180
+9c6903b4d4baa77a893fdf6615de01c4ff3936903fc85d0a3e1ee5073b1330df  sequence.bin
+Instrumenting series 18 parent
+pngwritecheck: all filtered bytes match
+libpng=1.8.0.git cases=4097 runs=4287 alloc-failures=27 write-failures=160 simple=120 warnings=16 errors=187 flushes=5875 transforms=12758 output=24663949 flush-probe-errors=2 animations=1 unreleased-frame-blocks=4 unreleased-frame-bytes=7180
+9c6903b4d4baa77a893fdf6615de01c4ff3936903fc85d0a3e1ee5073b1330df  sequence.bin
+Series 18 instrumented sequences matched
+Instrumenting series 16 candidate
+pngwritecheck: all filtered bytes match
+libpng=1.6.60.git cases=4097 runs=4286 alloc-failures=27 write-failures=160 simple=120 warnings=16 errors=187 flushes=5875 transforms=12758 output=24551991 flush-probe-errors=2 animations=0 unreleased-frame-blocks=0 unreleased-frame-bytes=0
+b9976193982b271e66644dd252c6b733b6fae753809fb8a38b2ee8bdabad04bc  sequence.bin
+Instrumenting series 16 parent
+pngwritecheck: all filtered bytes match
+libpng=1.6.60.git cases=4097 runs=4286 alloc-failures=27 write-failures=160 simple=120 warnings=16 errors=187 flushes=5875 transforms=12758 output=24551991 flush-probe-errors=2 animations=0 unreleased-frame-blocks=0 unreleased-frame-bytes=0
+b9976193982b271e66644dd252c6b733b6fae753809fb8a38b2ee8bdabad04bc  sequence.bin
+Series 16 instrumented sequences matched

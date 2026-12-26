@@ -1,0 +1,14 @@
+0.14.1
+parent libpng18 PE32+ executable for MS Windows 6.00 (DLL), ARM64, 7 sections
+candidate libpng18 PE32+ executable for MS Windows 6.00 (DLL), ARM64, 7 sections
+aarch64 libpng18.dll 271 export names and ordinals matched
+parent libpng16 PE32+ executable for MS Windows 6.00 (DLL), ARM64, 7 sections
+candidate libpng16 PE32+ executable for MS Windows 6.00 (DLL), ARM64, 7 sections
+aarch64 libpng16.dll 256 export names and ordinals matched
+0.14.1
+parent libpng18 PE32+ executable for MS Windows 6.00 (DLL), x86-64, 7 sections
+candidate libpng18 PE32+ executable for MS Windows 6.00 (DLL), x86-64, 7 sections
+x86_64 libpng18.dll 271 export names and ordinals matched
+parent libpng16 PE32+ executable for MS Windows 6.00 (DLL), x86-64, 7 sections
+candidate libpng16 PE32+ executable for MS Windows 6.00 (DLL), x86-64, 7 sections
+x86_64 libpng16.dll 256 export names and ordinals matched

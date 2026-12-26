@@ -1,5 +1,7 @@
 # Exact PNG write filters on libpng 1.8 and 1.6
 
+[Upstream 1.8 PR #1048](https://github.com/pnggroup/libpng/pull/1048) · [Upstream 1.6 PR #1047](https://github.com/pnggroup/libpng/pull/1047) · [Verified Git trees](../requests/tree-checks.txt) · [Follow-up tests and measurements](../extras/README.md)
+
 The proposed changes reduced time spent writing 481 PNGs by **25.3% on 1.8** and **26.8% on 1.6** on one Linux x86-64 guest. Each version produced exactly the same 31,009,955 bytes as its own parent with the same pixels, calls and system zlib. The aggregate speedups were **1.34× and 1.37×**. Complete writes fell short of 10×.
 
 | Series | Changes to review | Commits | Test log |

@@ -1,0 +1,16 @@
+Series 18 parent c852d3f37dda2397da6008c265d0bea72d54b1f3
+Series 18 candidate 99dec268082ab72539ac7528809fb6c5a28f210c
+parent passed 60 files
+candidate-auto passed 60 files
+parent-portable passed 60 files
+candidate-portable passed 60 files
+Reference trace a12a6a47d7fb7b8c5f60d2fc0c4f0d465133c6572461319d14ba78fb554bffbd
+Series 16 parent 4ebb5092f4a18712eb064f4c7e7a26e7125bcf64
+Series 16 candidate 29c71b7bf4847edc80acc44857af0faa1ab58794
+parent passed 60 files
+candidate-auto passed 60 files
+parent-portable passed 60 files
+candidate-portable passed 60 files
+Reference trace 2b4fc93a39550bd7244eb900c15636ac76fc0966627099c988d06a9b8e90dee3
+level 1 files 60 bytes 7237867 PNG SHA-256 1cc10ac9f80b03d247516a97696d786d54395f65bd9b7346b61e8e952a7ecd0a trace SHA-256 3ca28f62fdd45ed19a9ca05862d13aa94c864abff2634562fdd9dbe1d5a3ce2f identical
+level 1 files 60 bytes 7237867 PNG SHA-256 1cc10ac9f80b03d247516a97696d786d54395f65bd9b7346b61e8e952a7ecd0a trace SHA-256 58ce2d59fcd300d57813ff42f6753e29a59f9ffb72b073b6fa4d51ed5b533118 identical
