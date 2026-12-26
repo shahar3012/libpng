@@ -112,6 +112,114 @@ PNG_W_NAME(png_wsum)(PNG_W_ACC sum)
 #endif
 }
 
+#if PNG_W_BYTES == 16
+/* For 2..11 bytes all five predictions fit in registers. Load the two
+ * ends of the row, allowing overlap, and place it in the high lanes.
+ * Zero low lanes produce zero predictors to the left of the first pixel.
+ * The shift discards the overlap, including the entire first load for
+ * lengths 2, 4 and 8. No load crosses the row boundary.
+ */
+static __m128i
+png_load_tiny_row(const png_byte *p, unsigned int n)
+{
+   __m128i x = _mm_setzero_si128(), y = _mm_setzero_si128();
+
+   if (n >= 8)
+   {
+      memcpy(&x, p, 8);
+      memcpy(&y, p+n-8, 8);
+      x = _mm_sll_epi64(x, _mm_cvtsi32_si128((int)(16-n)*8));
+      return _mm_unpacklo_epi64(x, y);
+   }
+   if (n >= 4)
+   {
+      memcpy(&x, p, 4);
+      memcpy(&y, p+n-4, 4);
+      x = _mm_sll_epi32(x, _mm_cvtsi32_si128((int)(8-n)*8));
+      return _mm_slli_si128(_mm_unpacklo_epi32(x, y), 8);
+   }
+
+   memcpy(&x, p, 2);
+   memcpy(&y, p+n-2, 2);
+   x = _mm_sll_epi16(x, _mm_cvtsi32_si128((int)(4-n)*8));
+   return _mm_slli_si128(_mm_unpacklo_epi16(x, y), 12);
+}
+
+/* This path is only for the full adaptive mask. Keep all the residuals
+ * until a winner is known, without repeating predictor work on output.
+ */
+static png_byte *
+png_filter_tiny_row(png_struct *pp, unsigned int n, unsigned int bpp)
+{
+   __m128i r[5], a, b, c;
+   unsigned int best;
+   png_byte *out = pp->row_buf;
+   int i, win = 0;
+
+   r[0] = png_load_tiny_row(out+1, n);
+   b = png_load_tiny_row(pp->prev_row+1, n);
+
+   /* PSLLDQ takes an immediate shift count. */
+   switch (bpp)
+   {
+#  define PNG_W_SHIFT(k) case k: a = _mm_slli_si128(r[0], k); \
+      c = _mm_slli_si128(b, k); break
+      PNG_W_SHIFT(1);
+      PNG_W_SHIFT(2);
+      PNG_W_SHIFT(3);
+      PNG_W_SHIFT(4);
+      PNG_W_SHIFT(5);
+      PNG_W_SHIFT(6);
+      PNG_W_SHIFT(7);
+#  undef PNG_W_SHIFT
+      default:
+         a = _mm_slli_si128(r[0], 8);
+         c = _mm_slli_si128(b, 8);
+         break;
+   }
+
+   r[1] = _mm_sub_epi8(r[0], a);
+   r[2] = _mm_sub_epi8(r[0], b);
+   r[3] = _mm_sub_epi8(r[0], png_wavg_sse2(a, b));
+   r[4] = _mm_sub_epi8(r[0], png_wpaeth_sse2(a, b, c));
+   best = png_wsum_sse2(png_wadd_sse2(_mm_setzero_si128(), r[0]));
+   for (i = 1; i <= PNG_FILTER_VALUE_PAETH; ++i)
+   {
+      unsigned int sum = png_wsum_sse2(png_wadd_sse2(_mm_setzero_si128(),
+          r[i]));
+      if (sum < best)
+      {
+         win = i;
+         best = sum;
+         out = png_keep_trial_row(pp);
+      }
+   }
+
+   if (win != 0)
+   {
+      png_byte temp[16];
+      out[0] = (png_byte)win;
+      memcpy(temp, &r[win], 16);
+      if (n >= 8)
+      {
+         memcpy(out+1, temp+16-n, 8);
+         memcpy(out+n-7, temp+8, 8);
+      }
+      else if (n >= 4)
+      {
+         memcpy(out+1, temp+16-n, 4);
+         memcpy(out+n-3, temp+12, 4);
+      }
+      else
+      {
+         memcpy(out+1, temp+16-n, 2);
+         memcpy(out+n-1, temp+14, 2);
+      }
+   }
+   return out;
+}
+#endif
+
 #include "../pngwfilter.h"
 
 #undef PNG_W_OP

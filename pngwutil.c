@@ -2274,6 +2274,21 @@ png_write_filtered_row(png_structrp png_ptr, png_bytep filtered_row,
     size_t row_bytes);
 
 #ifdef PNG_WRITE_FILTER_SUPPORTED
+/* Preserve the existing ownership and free order of both trial rows
+ * across filter changes, including a win before a zero-score shortcut.
+ */
+static png_byte *
+png_keep_trial_row(png_struct *pp)
+{
+   png_byte *row = pp->try_row;
+   if (pp->tst_row != NULL)
+   {
+      pp->try_row = pp->tst_row;
+      pp->tst_row = row;
+   }
+   return row;
+}
+
 #include "pngwsimd.h"
 
 static size_t /* PRIVATE */
@@ -2662,6 +2677,13 @@ png_write_find_filter(png_structrp png_ptr, png_row_infop row_info)
 
    if (simd != NULL && filter_to_do == PNG_ALL_FILTERS && !repeated)
    {
+#ifdef PNG_W_X86
+      if (row_bytes < 12)
+      {
+         best_row = png_filter_tiny_row(png_ptr, (unsigned int)row_bytes, bpp);
+         goto emit;
+      }
+#endif
       simd->score(png_ptr, row_bytes, bpp, scores);
       scored = 1;
    }
@@ -2705,12 +2727,7 @@ png_write_find_filter(png_structrp png_ptr, png_row_infop row_info)
 #ifdef PNG_W_SIMD
          winner = type;
 #endif
-         best_row = png_ptr->try_row;
-         if (png_ptr->tst_row != NULL)
-         {
-            png_ptr->try_row = png_ptr->tst_row;
-            png_ptr->tst_row = best_row;
-         }
+         best_row = png_keep_trial_row(png_ptr);
       }
 
       /* No later filter can displace a zero score. */

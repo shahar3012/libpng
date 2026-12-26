@@ -142,13 +142,23 @@ png_write_cpu(void)
 static const png_write_filters *
 png_get_write_filter(png_struct *pp, size_t n, unsigned int bpp)
 {
-   /* Normally we need a full vector plus a valid left pixel. The
-    * 128-bit kernels also handle 12..16 bytes with a zero-padded load.
-    * For such short rows the copies pay off only when testing Paeth.
-    */
-   if (bpp == 0 || bpp > 8 || n < 12)
+   if (bpp == 0 || bpp > 8)
       return NULL;
 
+   /* The first row may have a locally reduced mask. The tiny x86
+    * kernel needs all five filters and a valid previous row.
+    */
+   if (n < 12)
+   {
+#  ifdef PNG_W_X86
+      if (n < 2 || pp->do_filter != PNG_ALL_FILTERS || pp->row_number == 0)
+#  endif
+         return NULL;
+   }
+
+   /* Otherwise require a full vector plus a valid left pixel, or a
+    * zero-padded 128-bit load for a short row when testing Paeth.
+    */
    if (n < 16 + bpp && (n > 16 || (pp->do_filter & PNG_FILTER_PAETH) == 0))
       return NULL;
 
