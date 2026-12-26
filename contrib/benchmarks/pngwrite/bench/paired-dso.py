@@ -1,4 +1,4 @@
-"""Analyze same-process.c results. Times include the complete writer lifetime."""
+"""Analyze same-process.c results. Times include writer or reader cleanup."""
 
 import argparse
 import csv
@@ -18,7 +18,12 @@ rows = []
 files = []
 for path in sorted((a.results / "raw" / "paired").glob("*.csv")):
     mode = path.stem[:-2]
-    pairs = 41 if mode == "scans" else 15
+    expected_files, pairs = {
+        "scans": (5, 41),
+        "bgra": (31, 15),
+        "decode": (60, 15),
+        "column": (3, 15),
+    }[mode]
     times = defaultdict(lambda: [{}, {}])
     per_file = {}
     for r in csv.DictReader(path.open()):
@@ -29,7 +34,7 @@ for path in sorted((a.results / "raw" / "paired").glob("*.csv")):
         times[f][w][x] = int(r["wall_ns"]), int(r["cpu_ns"])
         n = int(r["output_bytes"])
         assert per_file.setdefault(f, n) == n
-    assert len(times) == (5 if mode == "scans" else 31)
+    assert len(times) == expected_files
     for index, clock in enumerate(["wall", "cpu"]):
         total = [0, 0]
         ratios = []
