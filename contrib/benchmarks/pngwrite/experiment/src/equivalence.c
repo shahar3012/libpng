@@ -13,6 +13,8 @@ typedef struct {
    __typeof__(&deflateInit2_) init;
    __typeof__(&deflate) step;
    __typeof__(&deflateEnd) end;
+   __typeof__(&deflateParams) params;
+   __typeof__(&deflateTune) tune;
    __typeof__(&deflateSetDictionary) dictionary;
    __typeof__(&adler32_z) checksum;
    __typeof__(&zlibVersion) version;
@@ -57,6 +59,8 @@ static void load(library *api, const char *path)
    LOAD(init, deflateInit2_);
    LOAD(step, deflate);
    LOAD(end, deflateEnd);
+   LOAD(params, deflateParams);
+   LOAD(tune, deflateTune);
    LOAD(dictionary, deflateSetDictionary);
    LOAD(checksum, adler32_z);
    LOAD(version, zlibVersion);
@@ -81,6 +85,43 @@ static void check_sums(void)
    puts("20000 Adler-32 cases matched");
 }
 
+static void compare_step(z_stream *stream, int *rc, int action, unsigned capacity)
+{
+   ++calls;
+   CHECK(rc[0] == rc[1]);
+   CHECK(rc[0] == Z_OK || rc[0] == Z_STREAM_END ||
+         (rc[0] == Z_BUF_ERROR && !stream[0].avail_in &&
+          action != Z_FINISH));
+   CHECK(stream[0].avail_in == stream[1].avail_in);
+   CHECK(stream[0].avail_out == stream[1].avail_out);
+   CHECK(stream[0].adler == stream[1].adler);
+   CHECK(stream[0].total_in == stream[1].total_in);
+   CHECK(stream[0].total_out == stream[1].total_out);
+   CHECK(stream[0].data_type == stream[1].data_type);
+   CHECK(!memcmp(out[0], out[1], capacity - stream[0].avail_out));
+   produced += capacity - stream[0].avail_out;
+}
+
+/* A parameter change can produce pending bytes and need several calls. */
+static void change_parameters(z_stream *stream, int level, int strategy)
+{
+   int rc[2];
+   unsigned i, retries = 0;
+   do
+   {
+      unsigned capacity = 64 + rnd() % 194;
+      for (i = 0; i < 2; ++i)
+      {
+         stream[i].next_out = out[i];
+         stream[i].avail_out = capacity;
+         rc[i] = z[i].params(stream+i, level, strategy);
+      }
+      compare_step(stream, rc, Z_BLOCK, capacity);
+      CHECK(++retries < 10000);
+   } while (rc[0] == Z_BUF_ERROR);
+   CHECK(rc[0] == Z_OK);
+}
+
 static void encode(unsigned level, int window, int mem, int strategy)
 {
    static const int flushes[] = {
@@ -88,6 +129,7 @@ static void encode(unsigned level, int window, int mem, int strategy)
    };
    z_stream stream[2] = {{0}, {0}};
    unsigned i, n = 258 + rnd() % (sizeof bytes - 258), offset = 0;
+   unsigned changed = 0;
    unsigned pattern = rnd() % 8, distance = 2 + rnd() % 1024;
    for (i = 0; i < n; ++i)
    {
@@ -111,10 +153,25 @@ static void encode(unsigned level, int window, int mem, int strategy)
       if (window <= 15 && number % 4 == 1)
          CHECK(z[i].dictionary(stream+i, bytes, n / 2) == Z_OK);
    }
+   if (number >= 1260)
+   {
+      static const int nice[] = {3, 4, 5, 6, 7, 8, 16, 128, 257, 258};
+      int limit = nice[number % 10];
+      int chain = 4 + (int)(rnd() % 253);
+      for (i = 0; i < 2; ++i)
+         CHECK(z[i].tune(stream+i, 4, 128, limit, chain) == Z_OK);
+   }
    while (offset < n)
    {
       unsigned length = 1 + rnd() % 12345;
       int action, rc[2];
+      if (number >= 1260 && offset >= n/2 && !changed && number % 4 != 3)
+      {
+         int new_level = (int)(rnd() % 10);
+         change_parameters(stream, new_level, strategy == Z_FILTERED ?
+                           Z_DEFAULT_STRATEGY : Z_FILTERED);
+         changed = 1;
+      }
       if (length > n-offset)
          length = n-offset;
       action = length == n-offset ? Z_FINISH :
@@ -134,19 +191,7 @@ static void encode(unsigned level, int window, int mem, int strategy)
             stream[i].avail_out = capacity;
             rc[i] = z[i].step(stream+i, action);
          }
-         ++calls;
-         CHECK(rc[0] == rc[1]);
-         CHECK(rc[0] == Z_OK || rc[0] == Z_STREAM_END ||
-               (rc[0] == Z_BUF_ERROR && !stream[0].avail_in &&
-                action != Z_FINISH));
-         CHECK(stream[0].avail_in == stream[1].avail_in);
-         CHECK(stream[0].avail_out == stream[1].avail_out);
-         CHECK(stream[0].adler == stream[1].adler);
-         CHECK(stream[0].total_in == stream[1].total_in);
-         CHECK(stream[0].total_out == stream[1].total_out);
-         CHECK(stream[0].data_type == stream[1].data_type);
-         CHECK(!memcmp(out[0], out[1], capacity - stream[0].avail_out));
-         produced += capacity - stream[0].avail_out;
+         compare_step(stream, rc, action, capacity);
       } while (rc[0] != Z_STREAM_END &&
                (stream[0].avail_in || !stream[0].avail_out || action == Z_FINISH));
       CHECK((rc[0] == Z_STREAM_END) == (action == Z_FINISH));
@@ -157,7 +202,7 @@ static void encode(unsigned level, int window, int mem, int strategy)
 
 int main(int argc, char **argv)
 {
-   CHECK(argc == 3);
+   CHECK(argc == 3 || (argc == 4 && !strcmp(argv[3], "--extended")));
    load(z, argv[1]);
    load(z+1, argv[2]);
    check_sums();
@@ -170,6 +215,15 @@ int main(int argc, char **argv)
       int strategy = number % 7 < 5 ? (int)(rnd() % 2) : (int)(rnd() % 5);
       encode((unsigned)(number % 10), window, memory, strategy);
    }
+   if (argc == 4)
+      for (; number < 6300; ++number)
+      {
+         unsigned level = 4 + rnd() % 6;
+         int window = 9 + (int)(rnd() % 7);
+         int memory = 1 + (int)(rnd() % 9);
+         int strategy = number % 5 == 0 ? Z_DEFAULT_STRATEGY : Z_FILTERED;
+         encode(level, window, memory, strategy);
+      }
    printf("%lu streams, %lu calls, %lu output bytes identical\n",
           number, calls, produced);
    return 0;

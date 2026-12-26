@@ -11,8 +11,11 @@ p.add_argument("out", type=Path)
 p.add_argument("--match", action="store_true")
 p.add_argument("--adler", action="store_true")
 p.add_argument("--runs", action="store_true")
+p.add_argument("--filtered", action="store_true")
 p.add_argument("--flags", default="")
 args = p.parse_args()
+if args.filtered and not args.match:
+    p.error("--filtered requires --match")
 root = Path(__file__).resolve().parent
 base = "99623ef7097352da7993ba614161fd6a311e046e"
 required = {"avx512f", "avx512bw", "avx512_vnni"}
@@ -44,6 +47,23 @@ if args.match:
         s->prev_length < MAX_MATCH && s->nice_match <= MAX_MATCH)
         return exact_full_match(s, cur_match);""",
     )
+if args.filtered:
+    file = src / "deflate.c"
+    text = file.read_text()
+    slow = "local block_state deflate_slow(deflate_state *s, int flush) {"
+    head, body = text.split(slow)
+    call = "            s->match_length = longest_match (s, hash_head);"
+    assert body.count(call) == 1
+    body = body.replace(
+        call,
+        """            if (s->strategy == Z_FILTERED && s->nice_match >= 6 &&
+                s->nice_match <= MAX_MATCH && s->lookahead >= MAX_MATCH &&
+                s->prev_length < MAX_MATCH)
+                s->match_length = filtered_match(s, hash_head);
+            else
+                s->match_length = longest_match (s, hash_head);""",
+    )
+    file.write_text(head + (root / "filtered.h").read_text() + "\n" + slow + body)
 if args.runs:
     file = src / "deflate.c"
     text = file.read_text()

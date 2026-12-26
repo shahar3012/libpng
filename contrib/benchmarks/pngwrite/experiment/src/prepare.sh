@@ -27,10 +27,11 @@ if [[ ! -f $lab/zbase/build/libz.a ]]; then
 fi
 zbase=$lab/zbase/private
 "$compiler" -O2 -I"$zbase/include" "$source_dir/equivalence.c" -ldl -o "$lab/equivalence"
-for build in zflags zdual zrun; do
+for build in zflags zdual zrun zfiltered; do
     options=()
     if [[ $build != zflags ]]; then options+=(--match --adler); fi
-    if [[ $build == zrun ]]; then options+=(--runs); fi
+    if [[ $build == zrun || $build == zfiltered ]]; then options+=(--runs); fi
+    if [[ $build == zfiltered ]]; then options+=(--filtered); fi
     if [[ ! -f $lab/$build/build/libz.a ]]; then
         python3 "$source_dir/create.py" "$repo" "$lab/$build" "${options[@]}"
     fi
@@ -49,9 +50,10 @@ CPATH="$zbase/include${CPATH:+:$CPATH}" python3 "$root/bench/build.py" \
     --zlib "$zbase/lib/libz.a" --no-profile
 ln -sf "$d/clients/parent" "$d/bin/parent"
 ln -sf "$d/clients/candidate" "$d/bin/filters"
-for build in zflags zdual zrun; do
+for build in zflags zdual zrun zfiltered; do
     program=$build
     if [[ $build == zrun ]]; then program=candidate; fi
+    if [[ $build == zfiltered ]]; then program=filtered; fi
     "$compiler" -O3 -DNDEBUG -I"$zbase/include" -I"$pair/parent" -I"$d/parent" \
         "$root/bench/pngwritebench.c" "$d/candidate/libpng$v.a" \
         "$lab/$build/build/libz.a" -lm -o "$d/bin/$program"
@@ -59,8 +61,15 @@ done
 ln -sf "$d/parent/libpng$v.so.$v" "$d/parent-libs/"
 ln -sf "$d/candidate/libpng$v.so.$v" "$d/experiment-libs/"
 ln -sf "$zbase/lib/libz.so.1" "$d/parent-libs/"
-ln -sf "$lab/zrun/build/libz.so.1" "$d/experiment-libs/"
-if [[ -n ${5:-} ]]; then
-    python3 "$root/bench/verify.py" "$d/clients" "$d/parent-libs" \
-        "$d/experiment-libs" "$5" "$d/tmp" --quick
-fi
+mkdir -p "$d/filtered-bin"
+ln -sf "$d/bin/parent" "$d/filtered-bin/parent"
+ln -sf "$d/bin/filters" "$d/filtered-bin/filters"
+ln -sf "$d/bin/candidate" "$d/filtered-bin/runs"
+ln -sf "$d/bin/filtered" "$d/filtered-bin/candidate"
+for build in zfiltered zrun; do
+    ln -sf "$lab/$build/build/libz.so.1" "$d/experiment-libs/"
+    if [[ -n ${5:-} ]]; then
+        python3 "$root/bench/verify.py" "$d/clients" "$d/parent-libs" \
+            "$d/experiment-libs" "$5" "$d/tmp" --quick
+    fi
+done
