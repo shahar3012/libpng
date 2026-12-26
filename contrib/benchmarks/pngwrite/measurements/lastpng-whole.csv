@@ -1,0 +1,8 @@
+mode,files,seconds,speedup,bytes,size_percent,changed_ihdr,changed_hidden_images,changed_hidden_pixels,byte_identical
+system,60,2.405499,1.0,6011216,0.0,0,0,0,60
+ultra-default,60,0.052004,46.25583,7562033,25.7987,20,0,0,0
+ultra-exact,60,0.048642,49.4532,7585150,26.1833,19,0,0,0
+fast-default,60,0.151356,15.89297,5945508,-1.0931,26,1,18660,0
+fast-exact,60,0.152285,15.796,5954929,-0.9364,25,0,0,0
+balance-default,60,0.412895,5.82594,5419812,-9.8383,26,1,18660,0
+balance-exact,60,0.417454,5.76231,5427627,-9.7083,25,0,0,0

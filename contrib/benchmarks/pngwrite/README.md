@@ -2,6 +2,8 @@
 
 This directory contains external Linux tools for the [1.8](https://github.com/shahar3012/libpng/tree/optimize-libpng18) and [1.6](https://github.com/shahar3012/libpng/tree/optimize-libpng16) write optimizations. There are no changes to the normal library build in this benchmark commit. The library branches each have their own `pngwritecheck` regression test.
 
+* [Read the measurements and limitations](RESULTS.md) for both series.
+* [Use the 1.6.59 release port](https://github.com/shahar3012/libpng/tree/optimize-libpng-1.6.59) for the pinned release baseline.
 * [Build and reproduce the tests](REPRODUCE.md) using fresh source trees and the same compression library on each side.
 * [Recover the 481 source images](manifest.csv) from their Git objects. The [confirmation set](confirmation/manifest.csv) contains 60 additional images. The manifests identify sources and digests, without distributing the images.
 * [Explore compression separately](experiment/README.md) with an isolated zlib 1.4 experiment on compatible AVX-512 VNNI hardware. The library branches have no dependency on this experiment.

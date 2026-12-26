@@ -14,7 +14,7 @@ Use a C compiler, CMake, make, Git, zlib development headers, Python 3 and NumPy
 | zlib 1.4 | `99623ef7097352da7993ba614161fd6a311e046e` |
 | zlib-ng 2.3.3 | `12731092979c6d07f42da27da673a9f6c7b13586` |
 
-Run the following from the directory containing this file. Use a new scratch directory with several GiB free. A fresh checkout of the fork contains the parent revisions. The manifest pins a repository, commit, path, Git blob and SHA-256 for every image. Source images are not redistributed. The fetch step can use existing local repositories with `--offline` and `--cache`.
+Run the following with Bash from the directory containing this file. Use a new scratch directory with several GiB free. A fresh checkout of the fork contains the parent revisions. The manifest pins a repository, commit, path, Git blob and SHA-256 for every image. Source images are not redistributed. The fetch step can use existing local repositories with `--offline` and `--cache`.
 
 ```sh
 D=$PWD
@@ -30,14 +30,14 @@ The first manifest contains 300 primary files and 181 additional files. For the 
 
 ## Build and check both series
 
-Supply the Git revision to test as the fourth argument. The first five commits of each branch implement the writer. For the measurements in the results bundle, use the revisions listed in its logs/commits18.log and logs/commits16.log files. In the bundle you can also omit the fourth argument to use the accompanying cumulative patch. Set `KERNEL=1` only on a Linux x86 host with AVX2 and AVX-512F/BW to build the extra forced variants. The library itself selects the supported path at runtime.
+Supply the Git revision to test as the fourth argument. Both development branches have five writer commits. The release backport is a single combined commit. For the measurements in the results bundle, use the revisions listed in its logs/commits18.log and logs/commits16.log files. In the bundle you can also omit the fourth argument to use the accompanying cumulative patch. Set `KERNEL=1` only on a Linux x86 host with AVX2 and AVX-512F/BW to build the extra forced variants. The library itself selects the supported path at runtime.
 
 ```sh
 export IMAGES="$W/images"
 bash bench/reproduce.sh "$W/git" 18 "$W/v18" origin/optimize-libpng18
 bash bench/reproduce.sh "$W/git" 16 "$W/v16" origin/optimize-libpng16
-# Optional release build from the bundle
-bash bench/reproduce.sh "$W/git" 1659 "$W/v1659" "$D/libpng-1.6.59.patch"
+# Optional release port
+bash bench/reproduce.sh "$W/git" 1659 "$W/v1659" origin/optimize-libpng-1.6.59
 ```
 
 The script exports clean copies of each parent and candidate, builds shared and static libraries plus the scalar build, runs CTest, and runs the exhaustive filter oracle. With `IMAGES` set, it also checks output bytes, write call boundaries, allocator sizes and release order, row callbacks, warnings, flushes, and deterministic writer sequences through clients built against the parent headers. The stream validator uses zlib and an independent filter reversal. It checks chunk CRCs, stream termination, geometry, palette, transparency and every sample. Packed destination storage is zeroed only during input decoding so separate processes supply identical unused bits. The random sequence tests also supply nonzero padding.
@@ -67,10 +67,10 @@ For ABI inspection build both sides with `-DCMAKE_BUILD_TYPE=RelWithDebInfo` and
 To test static clients compiled against the original headers, use GCC and Clang on Linux x86-64. With QEMU user emulation installed, this also verifies that a binary containing wide-vector instructions runs on emulated Nehalem and Haswell CPUs.
 
 ```sh
-for v in 18 16; do
-  P="$W/v$v"
-  CLANG=clang-19 bash bench/check-static.sh "$v" "$P/parent" "$P/parent-build" \
-    "$P/candidate" "$W/static$v"
+for series in 18 16; do
+  tree="$W/v$series"
+  CLANG=clang-19 bash bench/check-static.sh "$series" "$tree/parent" "$tree/parent-build" \
+    "$tree/candidate" "$W/static$series"
 done
 ```
 
@@ -79,11 +79,17 @@ done
 Repeat with `v=16` and the corresponding `P`, `B`, `old`, and `new` values. Do not mix 1.6 and 1.8 shared libraries. Each primary suite includes a warm-up, seven alternating paired passes and a separate instrumented run. Timing excludes input decoding and sink preallocation. It includes writer creation, the complete output including sink copies, and destruction. Files are written and closed in the file mode without an fsync.
 
 ```sh
+v=18
+P="$W/v$v"
+B="$P/bin"
+old="$P/parent-build"
+new="$P/candidate-build"
 R="$W/results"
 mkdir -p "$R/raw" "$R/confirmation/raw" "$R/release/raw"
 cp manifest.csv "$R/"
 cp manifest.csv "$R/release/"
 cp confirmation/manifest.csv "$R/confirmation/"
+python3 bench/check-levels.py "$B" "$IMAGES"
 bash bench/time-suite.sh "$B" "$IMAGES" "$R/raw" "$v" primary
 bash bench/time-suite.sh "$B" "$IMAGES" "$R/raw/controls" "$v" controls
 bash bench/recheck.sh "$v" "$P/parent" "$old" "$new" "$IMAGES" "$R/raw/fallback"
@@ -118,23 +124,23 @@ python3 bench/paired.py "$B" "$IMAGES" "$R/raw/kernels.csv" --kernel \
 
 ## Compare instruction widths on complete writes
 
-On Linux x86-64 with AVX2 and AVX-512F/BW, use the following commands for both series. They build a separate copy with an optional limit on the detected hardware features. It cannot turn on any missing feature. The same executable runs under each limit. All ordinary row-size thresholds and the operating system checks remain active. The temporary executable alone recognizes `PNG_BENCH_WIDTH`. No environment variable controls the library builds.
+On Linux x86-64 with AVX2 and AVX-512F/BW, use the following commands for both series. They build a separate copy with an optional limit on the detected hardware features. It cannot turn on any missing feature. The same executable runs under each limit. All ordinary row-size thresholds and the operating system checks remain active. The temporary executable alone recognizes `PNG_BENCH_WIDTH`. The normal library ignores this test variable.
 
 ```sh
 mkdir -p "$R/widths/raw"
 cp manifest.csv "$R/widths/"
-for v in 18 16; do
-  P="$W/v$v"
-  python3 bench/widths.py "$v" "$P/candidate" "$P/candidate-build" \
-    "$P/bin/parent" "$IMAGES" "$W/widths$v"
-  python3 bench/paired.py "$W/widths$v" "$IMAGES" "$R/widths/raw/all$v.csv" \
+for series in 18 16; do
+  tree="$W/v$series"
+  python3 bench/widths.py "$series" "$tree/candidate" "$tree/candidate-build" \
+    "$tree/bin/parent" "$IMAGES" "$W/widths$series"
+  python3 bench/paired.py "$W/widths$series" "$IMAGES" "$R/widths/raw/all$series.csv" \
     --cpu "$CPU" --passes 8 --rotate --shuffle 20261226 --split test \
     --implementations parent sse2 avx2 candidate
 done
 python3 bench/summarize.py "$R/widths" --passes 8
 ```
 
-`widths.py` first compares all 60 output traces with the original parent and counts the actual paths in a separately instrumented pass. The timing program rotates the starting point every two passes and reverses order within each pair. Each build occupies each position twice. In `stats/default.csv` the ratios use the original writer as the baseline. In `stats/widths.csv` the `mode` column names the baseline and `implementation` the comparison. The `candidate` label means automatic dispatch. These runs exercise one CPU model. They cannot predict performance on other CPUs solely from the instruction set.
+`widths.py` first compares all 60 output traces with the original parent and counts the actual paths in a separately instrumented pass. The timing program rotates the starting point every two passes and reverses order within each pair. Each build occupies each position twice. In `stats/default.csv` the ratios use the original writer as the baseline. In `stats/widths.csv` the `mode` column names the baseline and `implementation` the comparison. The `candidate` label means automatic dispatch. For the second set, repeat the two timing commands in a new results directory with seed 20261227 and the order `--implementations parent candidate avx2 sse2`. Keep the eight passes and rotation. These runs exercise one CPU model. They cannot predict performance on other CPUs solely from the instruction set.
 
 ## Inspect the compression boundary
 
@@ -155,7 +161,7 @@ cc -O3 bench/costs.c -o "$W/costs"
 "$W/costs" "$W/traces$v/default" "$IMAGES"/[0-9][0-9][0-9].png > "$R/raw/traces/decisions.csv"
 ```
 
-Use separate Release prefixes for the alternate zlib libraries. Use `-DCMAKE_POSITION_INDEPENDENT_CODE=ON` for both alternative zlib prefixes. Build zlib-ng with `-DZLIB_COMPAT=ON` and `-DWITH_NATIVE_INSTRUCTIONS=OFF`. Configure both libpng versions of a pair with the same `-DZLIB_ROOT`, `-DZLIB_INCLUDE_DIR` and `-DZLIB_LIBRARY`. Pass the corresponding static archive to `build.py --zlib` with `--no-profile`. Check the client with `ldd` and run `verify.py --quick` with that prefix's library directory first in `LD_LIBRARY_PATH`. Compare parent and candidate using `time-suite.sh` with the `compressed` suite. To replay traces set `Z` and `NG` to the alternative prefixes.
+Use separate Release prefixes for the alternate zlib libraries. Use `-DCMAKE_POSITION_INDEPENDENT_CODE=ON` for both alternative zlib prefixes. Build zlib-ng with `-DZLIB_COMPAT=ON` and `-DWITH_NATIVE_INSTRUCTIONS=OFF`. Configure both libpng versions of a pair with the same `-DZLIB_ROOT`, `-DZLIB_INCLUDE_DIR` and `-DZLIB_LIBRARY`. Pass the corresponding static archive to `build.py --zlib` with `--no-profile`. Check the client with `ldd` and run `verify.py --quick` with that prefix's library directory first in `LD_LIBRARY_PATH`. Run `python3 bench/check-levels.py "$B" "$IMAGES"` with `B` pointing to the binaries of each compressor pair to compare the actual files and traces at the default and explicit levels. Compare parent and candidate using `time-suite.sh` with the `compressed` suite. To replay traces set `Z` and `NG` to the alternative prefixes.
 
 ```sh
 cc -O3 -I"$Z/include" bench/replay.c "$Z/lib/libz.a" -o "$W/replay-z"
@@ -170,6 +176,9 @@ python3 bench/replay.py "$W/traces$v" "$R/raw/traces/rows$v.csv" "$R/raw/replay"
 These are real 1.6 consumers. The application builder uses the Debian 13 library names. Set `INCLUDE` if development headers are in a separate prefix. Input loading is outside the timer. The save operation includes the library's own conversions, output allocation and release. OpenCV is limited to one thread.
 
 ```sh
+v=16
+P="$W/v$v"
+B="$P/bin"
 old="$W/v16/parent-build"
 new="$W/v16/candidate-build"
 bash bench/build-apps.sh "$old" "$new" "$W/apps"
