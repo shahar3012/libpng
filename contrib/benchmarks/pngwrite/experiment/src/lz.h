@@ -1,4 +1,4 @@
-/* Exact zlib 1.4 experiment, only in a private x86-64 benchmark build.
+/* Exact zlib experiment, only in a private x86-64 benchmark build.
  * See LICENSE.zlib. Requires AVX-512F and AVX-512BW.
  *
  * Preserve zlib's search order, search limits, strict comparisons and tie

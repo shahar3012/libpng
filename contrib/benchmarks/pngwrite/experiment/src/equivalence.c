@@ -64,7 +64,7 @@ static void load(library *api, const char *path)
    LOAD(dictionary, deflateSetDictionary);
    LOAD(checksum, adler32_z);
    LOAD(version, zlibVersion);
-   CHECK(strcmp(api->version(), "1.4") == 0);
+   CHECK(strcmp(api->version(), ZLIB_VERSION) == 0);
 }
 
 static void check_sums(void)
@@ -157,7 +157,7 @@ static void encode(unsigned level, int window, int mem, int strategy)
    {
       static const int nice[] = {3, 4, 5, 6, 7, 8, 16, 128, 257, 258};
       int limit = nice[number % 10];
-      int chain = 4 + (int)(rnd() % 253);
+      int chain = number >= 6300 ? 128 : 4 + (int)(rnd() % 253);
       for (i = 0; i < 2; ++i)
          CHECK(z[i].tune(stream+i, 4, 128, limit, chain) == Z_OK);
    }
@@ -223,6 +223,13 @@ int main(int argc, char **argv)
          int memory = 1 + (int)(rnd() % 9);
          int strategy = number % 5 == 0 ? Z_DEFAULT_STRATEGY : Z_FILTERED;
          encode(level, window, memory, strategy);
+      }
+   if (argc == 4)
+      for (; number < 8400; ++number)
+      {
+         int window = 9 + (int)(rnd() % 7);
+         int memory = 1 + (int)(rnd() % 9);
+         encode(6, window, memory, Z_FILTERED);
       }
    printf("%lu streams, %lu calls, %lu output bytes identical\n",
           number, calls, produced);

@@ -1,4 +1,4 @@
-/* AVX-512 VNNI experiment for an isolated zlib 1.4 build. See LICENSE.zlib.
+/* AVX-512 VNNI experiment for an isolated zlib build. See LICENSE.zlib.
  * For each group of 64 input bytes, the second Adler sum increases by
  * 64 times the first sum on entry plus a weighted dot product of the
  * bytes with 64,63,...,1. Accumulate no more than 5504 bytes per reduction.

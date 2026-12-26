@@ -1,4 +1,4 @@
-/* Additional private zlib 1.4 experiment. See LICENSE.zlib.
+/* Additional private zlib experiment. See LICENSE.zlib.
  *
  * deflate_slow discards matches of length 5 or shorter for Z_FILTERED.
  * If nice_match is at least 6, none of these short matches terminates
