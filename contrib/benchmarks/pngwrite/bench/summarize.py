@@ -239,6 +239,7 @@ def profile(series, label, measured, regular, name, ids):
 
 no_vectors = {}
 times = []
+widths = []
 stages = []
 per_file = []
 for series in ["18", "16", "1659"]:
@@ -270,6 +271,15 @@ for series in ["18", "16", "1659"]:
                     and label == "candidate"
                 ):
                     print(series, name, t["speedup"], t["ci_low"], t["ci_high"])
+        if "sse2" in med and "avx2" in med:
+            for base, label in (
+                ("sse2", "avx2"),
+                ("sse2", "candidate"),
+                ("avx2", "candidate"),
+            ):
+                widths.append(
+                    latency(series, base, label, med[base], med[label], name, ids)
+                )
     path = root / "raw" / ("profile" + series + ".csv")
     if not path.is_file():
         continue
@@ -315,6 +325,7 @@ for series in ["18", "16", "1659"]:
             stages.append(profile(series, label, data, med[label], name, ids))
 
 save("default", times)
+save("widths", widths)
 save("profile", stages)
 save("per-image", per_file)
 controls = []

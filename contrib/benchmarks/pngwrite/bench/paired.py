@@ -20,6 +20,11 @@ def run():
     parser.add_argument("csv", type=Path)
     parser.add_argument("--cpu", type=int, default=1)
     parser.add_argument("--passes", type=int, default=7)
+    parser.add_argument(
+        "--rotate",
+        action="store_true",
+        help="rotate the starting implementation after each reversed pair",
+    )
     parser.add_argument("--split", default="all")
     parser.add_argument(
         "--shuffle",
@@ -87,7 +92,12 @@ def run():
         for n in range(args.passes + 1):
             if args.shuffle is not None and not args.kernel:
                 rng.shuffle(inputs)
-            programs = args.implementations if n % 2 else args.implementations[::-1]
+            programs = args.implementations
+            if args.rotate and n:
+                shift = ((n - 1) // 2) % len(programs)
+                programs = programs[shift:] + programs[:shift]
+            if not n % 2:
+                programs = programs[::-1]
             for order, name in enumerate(programs):
                 exe = args.bin / (name + suffix)
                 cmd = [str(exe), *flags, *map(str, inputs)]

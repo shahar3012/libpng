@@ -22,6 +22,7 @@ p = argparse.ArgumentParser(description=__doc__)
 for k in ("bin", "system_replay", "traces", "index", "out"):
     p.add_argument(k, type=Path)
 p.add_argument("--cpu", type=int, default=1)
+p.add_argument("--verify-only", action="store_true")
 root = Path(__file__).resolve().parents[2]
 p.add_argument("--manifest", type=Path, default=root / "manifest.csv")
 a = p.parse_args()
@@ -59,6 +60,12 @@ unpack.restype = ct.c_int
 
 
 def verify(output, profiles):
+    subprocess.run(
+        [a.system_replay, "--save=" + str(output), *cases],
+        env=dict(os.environ, PNG_CAPTURE_DIR=str(a.traces)),
+        stdout=subprocess.DEVNULL,
+        check=True,
+    )
     decoder = alloc()
     assert decoder
     try:
@@ -70,8 +77,9 @@ def verify(output, profiles):
                 ">6I", trace, 8
             )
             assert l == 0 and method == 8 and 8 <= window <= 15 and buf == 8192
-            codec = zlib.compressobj(l - 1, method, window, memory, strategy)
-            stream = bytearray()
+            assert memory == int(meta[name]["mem"])
+            assert strategy == int(meta[name]["strategy"])
+            stream = (output / (name + ".zlib")).read_bytes()
             rows = []
             start = 32
             for y in range(h):
@@ -80,10 +88,8 @@ def verify(output, profiles):
                 data = trace[start + 8 : start + 8 + n]
                 assert len(data) == n and data[0] <= 4
                 rows.append(data)
-                stream.extend(codec.compress(data))
                 start += 8 + n
             assert trace[start:] == struct.pack(">II", 0, 4)
-            stream.extend(codec.flush())
             raw = b"".join(rows)
             assert len(raw) == int(meta[name]["bytes"])
             assert len(stream) == int(meta[name]["compressed_bytes"])
@@ -166,6 +172,17 @@ with tempfile.TemporaryDirectory() as tmp:
     for r in execute("profile", directory, names, modes):
         profiles[r["file"], r["mode"]] = r
     verify(directory, profiles)
+    if a.verify_only:
+        recorded = list(csv.DictReader((a.out / "profile.csv").open()))
+        assert len(profiles) == len(recorded)
+        for row in recorded:
+            new = profiles[row["file"], row["mode"]]
+            assert row["sha256"] == new["sha256"]
+            assert row["matches_zlib"] == str(new["matches_zlib"])
+        print(
+            "matched stored hashes and C zlib comparisons for", len(recorded), "streams"
+        )
+        raise SystemExit(0)
     save("profile", list(profiles.values()))
     print("verified with zlib and libdeflate", len(profiles), "streams", flush=True)
     rng = random.Random(20261226)

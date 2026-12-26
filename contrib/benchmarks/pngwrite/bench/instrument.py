@@ -25,6 +25,11 @@ mode.add_argument("--kernel", action="store_true")
 mode.add_argument("--oracle", action="store_true")
 mode.add_argument("--capture", action="store_true")
 mode.add_argument("--guard", action="store_true")
+cli.add_argument(
+    "--cap-width",
+    action="store_true",
+    help="test only: allow PNG_BENCH_WIDTH to mask detected x86 extensions",
+)
 cli.add_argument("--series", choices=["16", "18"], default="18")
 cli.add_argument("--zlib", default="-lz")
 cli.add_argument("--cc", default=os.getenv("CC", "cc"))
@@ -34,6 +39,29 @@ s = (args.source / "pngwutil.c").read_text()
 c = args.executable.with_suffix(".c")
 o = args.executable.with_suffix(".o")
 flags = [args.cc, "-O3", "-DNDEBUG", "-I" + str(args.source), "-I" + str(args.build)]
+if args.cap_width:
+    if args.variant != "native" or args.capture or args.kernel or args.guard:
+        cli.error("--cap-width needs the native writer implementation")
+    # One binary for all three comparisons. Restrict hardware detected by
+    # CPUID, keeping the normal OS checks and row-length thresholds intact.
+    dispatch = (args.source / "pngwsimd.h").read_text()
+    start = dispatch.index("\npng_write_cpuid(void)")
+    end = dispatch.index("\n}", start)
+    check = dispatch.rindex("   return flags;", start, end)
+    dispatch = (
+        dispatch[:check]
+        + """
+   {
+      const char *limit = getenv("PNG_BENCH_WIDTH");
+      if (limit != NULL && strcmp(limit, "128") == 0)
+         flags &= ~(PNG_FLAG_WRITE_AVX2 | PNG_FLAG_WRITE_AVX512);
+      else if (limit != NULL && strcmp(limit, "256") == 0)
+         flags &= ~PNG_FLAG_WRITE_AVX512;
+   }
+"""
+        + dispatch[check:]
+    )
+    s = s.replace('#include "pngwsimd.h"', "#include <stdlib.h>\n" + dispatch)
 if args.variant == "scalar":
     flags += ["-DPNG_NO_HARDWARE"]
 elif args.series == "16":

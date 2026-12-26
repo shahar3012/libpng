@@ -64,6 +64,16 @@ python3 bench/compare-stream.py "$B/stress-old-client" "$old" "$new" long
 
 For ABI inspection build both sides with `-DCMAKE_BUILD_TYPE=RelWithDebInfo` and compare using `abidiff --fail-no-debug-info`, `readelf -d` and the sorted names and versions from `nm -D --defined-only`. Use `-DPNG_PREFIX=fastpng_` for the prefix check. For an ASan and UBSan build, set the compiler to Clang and pass `-fsanitize=address,undefined -fno-omit-frame-pointer -fno-sanitize-recover=all` in `CMAKE_C_FLAGS`. Use a separate `-fsanitize=thread` build to exercise simultaneous first use. Rebuild the stress client with the same sanitizer flags.
 
+To test static clients compiled against the original headers, use GCC and Clang on Linux x86-64. With QEMU user emulation installed, this also verifies that a binary containing wide-vector instructions runs on emulated Nehalem and Haswell CPUs.
+
+```sh
+for v in 18 16; do
+  P="$W/v$v"
+  CLANG=clang-19 bash bench/check-static.sh "$v" "$P/parent" "$P/parent-build" \
+    "$P/candidate" "$W/static$v"
+done
+```
+
 ## Measure a branch
 
 Repeat with `v=16` and the corresponding `P`, `B`, `old`, and `new` values. Do not mix 1.6 and 1.8 shared libraries. Each primary suite includes a warm-up, seven alternating paired passes and a separate instrumented run. Timing excludes input decoding and sink preallocation. It includes writer creation, the complete output including sink copies, and destruction. Files are written and closed in the file mode without an fsync.
@@ -106,6 +116,26 @@ python3 bench/paired.py "$B" "$IMAGES" "$R/raw/kernels.csv" --kernel \
   --cpu "$CPU" --passes 7 --implementations parent scalar sse2 avx2 avx512 candidate
 ```
 
+## Compare instruction widths on complete writes
+
+On Linux x86-64 with AVX2 and AVX-512F/BW, use the following commands for both series. They build a separate copy with an optional limit on the detected hardware features. It cannot turn on any missing feature. The same executable runs under each limit. All ordinary row-size thresholds and the operating system checks remain active. The temporary executable alone recognizes `PNG_BENCH_WIDTH`. No environment variable controls the library builds.
+
+```sh
+mkdir -p "$R/widths/raw"
+cp manifest.csv "$R/widths/"
+for v in 18 16; do
+  P="$W/v$v"
+  python3 bench/widths.py "$v" "$P/candidate" "$P/candidate-build" \
+    "$P/bin/parent" "$IMAGES" "$W/widths$v"
+  python3 bench/paired.py "$W/widths$v" "$IMAGES" "$R/widths/raw/all$v.csv" \
+    --cpu "$CPU" --passes 8 --rotate --shuffle 20261226 --split test \
+    --implementations parent sse2 avx2 candidate
+done
+python3 bench/summarize.py "$R/widths" --passes 8
+```
+
+`widths.py` first compares all 60 output traces with the original parent and counts the actual paths in a separately instrumented pass. The timing program rotates the starting point every two passes and reverses order within each pair. Each build occupies each position twice. In `stats/default.csv` the ratios use the original writer as the baseline. In `stats/widths.csv` the `mode` column names the baseline and `implementation` the comparison. The `candidate` label means automatic dispatch. These runs exercise one CPU model. They cannot predict performance on other CPUs solely from the instruction set.
+
 ## Inspect the compression boundary
 
 The trace programs copy the writer unit into the build directory. Record full filtered row bytes, lengths, flushes, actual level, method, window, memory level, strategy and output fragmentation. No trace hooks are included in libpng. The replay validates inflation before timing and checks the stock DEFLATE bytes. The first two zlib header bytes are checked by the PNG validator because libpng can rewrite them after compression.
@@ -125,7 +155,7 @@ cc -O3 bench/costs.c -o "$W/costs"
 "$W/costs" "$W/traces$v/default" "$IMAGES"/[0-9][0-9][0-9].png > "$R/raw/traces/decisions.csv"
 ```
 
-Use separate Release prefixes for the alternate zlib libraries. Build zlib-ng with `-DZLIB_COMPAT=ON`. Configure both libpng versions of a pair with the same `-DZLIB_ROOT`, `-DZLIB_INCLUDE_DIR` and `-DZLIB_LIBRARY`. Pass the corresponding static archive to `build.py --zlib` with `--no-profile`. Check the client with `ldd` and run `verify.py --quick` with that prefix's library directory first in `LD_LIBRARY_PATH`. Compare parent and candidate using `time-suite.sh` with the `compressed` suite. To replay traces set `Z` and `NG` to the alternative prefixes.
+Use separate Release prefixes for the alternate zlib libraries. Use `-DCMAKE_POSITION_INDEPENDENT_CODE=ON` for both alternative zlib prefixes. Build zlib-ng with `-DZLIB_COMPAT=ON` and `-DWITH_NATIVE_INSTRUCTIONS=OFF`. Configure both libpng versions of a pair with the same `-DZLIB_ROOT`, `-DZLIB_INCLUDE_DIR` and `-DZLIB_LIBRARY`. Pass the corresponding static archive to `build.py --zlib` with `--no-profile`. Check the client with `ldd` and run `verify.py --quick` with that prefix's library directory first in `LD_LIBRARY_PATH`. Compare parent and candidate using `time-suite.sh` with the `compressed` suite. To replay traces set `Z` and `NG` to the alternative prefixes.
 
 ```sh
 cc -O3 -I"$Z/include" bench/replay.c "$Z/lib/libz.a" -o "$W/replay-z"

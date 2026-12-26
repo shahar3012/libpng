@@ -17,13 +17,22 @@ lab=$(realpath "$4")
 jobs=${JOBS:-2}
 compiler=${CC:-cc}
 rev=99623ef7097352da7993ba614161fd6a311e046e
+# Keep PIC off for every static archive in the matched comparison. The
+# optional setting reproduces the original control build for diagnostics.
+stock_pic=${ZLIB_STOCK_PIC:-OFF}
+case $stock_pic in ON|OFF) ;; *) echo "Expected ON or OFF for ZLIB_STOCK_PIC" >&2; exit 2 ;; esac
 if [[ ! -f $lab/zbase/build/libz.a ]]; then
     mkdir -p "$lab/zbase/source"
     git -C "$repo" archive "$rev" | tar -xf - -C "$lab/zbase/source"
     cmake -S "$lab/zbase/source" -B "$lab/zbase/build" -DCMAKE_BUILD_TYPE=Release \
+        -DCMAKE_POSITION_INDEPENDENT_CODE="$stock_pic" \
         -DCMAKE_INSTALL_PREFIX="$lab/zbase/private" -DZLIB_BUILD_TESTING=OFF
     cmake --build "$lab/zbase/build" -j"$jobs"
     cmake --install "$lab/zbase/build"
+    printf '%s\n' "$stock_pic" > "$lab/zbase/pic-mode"
+elif [[ ! -f $lab/zbase/pic-mode || $(cat "$lab/zbase/pic-mode") != "$stock_pic" ]]; then
+    echo "Use a fresh lab directory for the requested stock PIC mode" >&2
+    exit 2
 fi
 zbase=$lab/zbase/private
 "$compiler" -O2 -I"$zbase/include" "$source_dir/equivalence.c" -ldl -o "$lab/equivalence"
@@ -65,6 +74,7 @@ mkdir -p "$d/filtered-bin"
 ln -sf "$d/bin/parent" "$d/filtered-bin/parent"
 ln -sf "$d/bin/filters" "$d/filtered-bin/filters"
 ln -sf "$d/bin/candidate" "$d/filtered-bin/runs"
+ln -sf "$d/bin/zflags" "$d/filtered-bin/zflags"
 ln -sf "$d/bin/filtered" "$d/filtered-bin/candidate"
 for build in zfiltered zrun; do
     ln -sf "$lab/$build/build/libz.so.1" "$d/experiment-libs/"

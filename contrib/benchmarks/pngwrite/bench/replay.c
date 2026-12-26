@@ -14,6 +14,7 @@
 typedef unsigned char byte;
 static const char *file;
 static const char *expected;
+static const char *save_dir;
 
 static void
 require(int ok, const char *why)
@@ -194,6 +195,17 @@ run(const char *path)
            "inflate check");
    if (expected)
       check_idat(s.out, used);
+   if (save_dir)
+   {
+      char saved_path[4096];
+      FILE *zout;
+      int len =
+          snprintf(saved_path, sizeof saved_path, "%s/%s.zlib", save_dir, file);
+      require(len > 0 && (size_t)len < sizeof saved_path, "output path");
+      zout = fopen(saved_path, "wb");
+      require(zout && fwrite(s.out, 1, used, zout) == used && !fclose(zout),
+              "save stream");
+   }
    batch = n >= 65536 ? 1 : n < 2048 ? 32 : (unsigned)(65536 / n);
    t = now();
    for (i = 0; i < batch; ++i)
@@ -216,6 +228,8 @@ main(int argc, char **argv)
    fprintf(stderr, "replay zlib %s\n", zlibVersion());
    if (i < argc && !strncmp(argv[i], "--verify=", 9))
       expected = argv[i++] + 9;
+   if (i < argc && !strncmp(argv[i], "--save=", 7))
+      save_dir = argv[i++] + 7;
    require(i < argc && getenv("PNG_CAPTURE_DIR"),
            "set PNG_CAPTURE_DIR and specify files");
    puts("file,raw_bytes,output_bytes,batch,encode_ns,level,method,window,mem,"
