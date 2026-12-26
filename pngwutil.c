@@ -2274,6 +2274,7 @@ png_write_filtered_row(png_structrp png_ptr, png_bytep filtered_row,
     size_t row_bytes);
 
 #ifdef PNG_WRITE_FILTER_SUPPORTED
+#include "pngwsimd.h"
 
 static size_t /* PRIVATE */
 png_setup_sub_row(png_structrp png_ptr, png_uint_32 bpp,
@@ -2587,6 +2588,11 @@ png_write_find_filter(png_structrp png_ptr, png_row_infop row_info)
    size_t mins = PNG_SIZE_MAX - 256;
    png_bytep best_row = png_ptr->row_buf;
    int type, fixed, repeated;
+#ifdef PNG_W_SIMD
+   const png_write_filters *simd = NULL;
+   size_t scores[5];
+   int scored = 0, winner = PNG_FILTER_VALUE_NONE;
+#endif
 
    png_debug(1, "in png_write_find_filter");
 
@@ -2650,6 +2656,16 @@ png_write_find_filter(png_structrp png_ptr, png_row_infop row_info)
        row_bytes >= 96 &&
        memcmp(best_row+1, png_ptr->prev_row+1, row_bytes) == 0;
 
+#ifdef PNG_W_SIMD
+   if (row_bytes < PNG_SIZE_MAX/128)
+      simd = png_get_write_filter(png_ptr, row_bytes, bpp);
+
+   if (simd != NULL && filter_to_do == PNG_ALL_FILTERS && !repeated)
+   {
+      simd->score(png_ptr, row_bytes, bpp, scores);
+      scored = 1;
+   }
+#endif
 
    for (type = PNG_FILTER_VALUE_NONE; type <= PNG_FILTER_VALUE_PAETH; ++type)
    {
@@ -2664,6 +2680,13 @@ png_write_find_filter(png_structrp png_ptr, png_row_infop row_info)
          memset(png_ptr->try_row+1, 0, row_bytes);
          sum = 0;
       }
+#ifdef PNG_W_SIMD
+      else if (scored)
+         sum = scores[type];
+      else if (simd != NULL)
+         sum = simd->filter(png_ptr, row_bytes, bpp, type, fixed ? 0 : mins,
+             png_ptr->try_row);
+#endif
       else
          sum = png_setup_filter(png_ptr, row_bytes, bpp, type,
              fixed ? 0 : mins);
@@ -2679,6 +2702,9 @@ png_write_find_filter(png_structrp png_ptr, png_row_infop row_info)
          if (sum >= mins)
             continue;
 
+#ifdef PNG_W_SIMD
+         winner = type;
+#endif
          best_row = png_ptr->try_row;
          if (png_ptr->tst_row != NULL)
          {
@@ -2694,6 +2720,10 @@ png_write_find_filter(png_structrp png_ptr, png_row_infop row_info)
       mins = sum;
    }
 
+#ifdef PNG_W_SIMD
+   if (scored && winner != PNG_FILTER_VALUE_NONE)
+      (void)simd->filter(png_ptr, row_bytes, bpp, winner, 0, best_row);
+#endif
 
 emit:
    /* Do the actual writing of the filtered row data from the chosen filter. */
