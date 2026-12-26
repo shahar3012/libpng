@@ -5,6 +5,7 @@ This directory contains external Linux tools for the [1.8](https://github.com/sh
 * [Build and reproduce the tests](REPRODUCE.md) using fresh source trees and the same compression library on each side.
 * [Recover the 481 source images](manifest.csv) from their Git objects. The [confirmation set](confirmation/manifest.csv) contains 60 additional images. The manifests identify sources and digests, without distributing the images.
 * [Explore compression separately](experiment/README.md) with an isolated zlib 1.4 experiment on compatible AVX-512 VNNI hardware. The library branches have no dependency on this experiment.
+* [Check LastPNG separately](reference/README.md) using the same filtered bytes or the same decoded samples. The Rust comparison runs outside libpng.
 
 ## Implementation revisions
 

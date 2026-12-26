@@ -86,7 +86,7 @@ python3 bench/summarize.py "$R/release"
 python3 bench/summarize.py "$R/confirmation"
 ```
 
-For the filter-only stage use commit `91e95bef9` on 1.8 or `33fa3aa62` on 1.6. For the subsequent BGRA stage use `8031dd35a` or `5f1693c0f`. The fifth change handles 2–11 byte adaptive rows on x86. The three stages each use the same original parent as a control. The `--profile` build modifies a temporary copy of pngwutil.c and wraps zlib calls at link time. Time in prediction stops before compression. The output callback records the first IDAT header and the allocator tracks live requested bytes. Instrumentation and the timing build are intentionally separate.
+The primary suite runs the code supplied in the build folder. To reproduce the filter-only stage use commit `91e95bef9` on 1.8 or `33fa3aa62` on 1.6. For the subsequent BGRA stage use `8031dd35a` or `5f1693c0f`. The fifth change handles 2–11 byte adaptive rows on x86. The three stages each use the same original parent as a control. The `--profile` build modifies a temporary copy of pngwutil.c and wraps zlib calls at link time. Time in prediction stops before compression. The output callback records the first IDAT header and the allocator tracks live requested bytes. Instrumentation and the timing build are intentionally separate.
 
 Generate the artificial cases into an empty directory. The isolated kernel tests use image 328 for photographic data and synthetic patterns for the other rows. They require the extra executables built with `KERNEL=1`.
 
@@ -153,7 +153,6 @@ python3 bench/summarize.py "$R"
 
 The same-process diagnostic loads each writer by full path and compares their files before timing. The decoding library is statically linked with hidden symbols. Compare parent to final for scans and filter-only to final for the BGRA conversion. Use 41 and 15 pairs respectively. The output directory is `raw/paired`, with files named `scans18.csv`, `bgra18.csv`, and their 1.6 counterparts. Run `python3 bench/paired-dso.py "$R"` for both wall and thread CPU summaries.
 
-
 Use the filter-only shared object for the matching series as `FILTERS_SO`. Run for each series.
 
 ```sh
@@ -162,3 +161,35 @@ python3 bench/paired-dso.py "$R"
 ```
 
 Use the original and replacement folders for the same series throughout. For an isolated comparison of the last change, point a new directory's `parent` and `candidate` executables to the BGRA-stage and final static benchmarks. Run the narrow suite with that directory and the same shuffle seed. Write to a separate output tree.
+
+## Check downstream behavior
+
+The untimed setter probe builds a temporary shared object and loads it only into the three test programs. It records public setters and the zlib parameters passed at initialization, including any additional streams for compressed metadata. Both series of calls must yield matching traces and output hashes.
+
+```sh
+python3 bench/probe-apps.py "$W/apps" "$IMAGES" "$W/v16/parent" \
+  "$W/v16/parent-build" "$W/v16/candidate-build" "$R/raw/traces/settings.csv"
+```
+
+The decoder probe first produces a PNG with each writer, compares those files on disk, and preloads the candidate file. The original and replacement shared libraries each decode it to RGBA with the simplified API. The script checks the pixels and times 15 pairs. For this diagnostic, `output_bytes` counts decoded RGBA bytes. The column diagnostic repeats three synthetic 1×16384 images with the same writer pair. The pass summary is in `stats/paired-dso.csv` and a breakdown is in `stats/paired-by-file.csv`.
+
+```sh
+for v in 18 16; do
+  P="$W/v$v"
+  old="$P/parent-build"
+  new="$P/candidate-build"
+  bash bench/time-decode.sh "$v" "$P/parent" "$old" "$new" \
+    "$P/bin" "$IMAGES" "$R/raw/paired"
+  cc -O3 -I"$P/parent" -I"$old" bench/same-process.c "$old/libpng$v.a" \
+    -Wl,--exclude-libs,ALL -lz -lm -ldl -o "$W/paired$v"
+  taskset -c "$CPU" "$W/paired$v" "$old/libpng$v.so" "$new/libpng$v.so" scans 15 \
+    "$W/narrow/gray-1.png" "$W/narrow/rgb-1.png" "$W/narrow/rgba-1.png" \
+    > "$R/raw/paired/column$v.csv"
+done
+python3 bench/paired-dso.py "$R"
+```
+
+## Additional experiments
+
+* [Isolated zlib 1.4 changes](experiment/README.md) require AVX-512F, BW and VNNI. The normal library does not rely on a modified compressor.
+* [Standalone LastPNG reference](reference/README.md) uses Rust only in separate test executables. It compares fixed-row compression and complete saves. Keep it out of byte-preserving deployments.
